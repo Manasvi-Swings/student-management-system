@@ -22,12 +22,16 @@ const sendError = (res, err) => {
 // escape special characters so the search text is used as plain text in regex
 const escapeRegex = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// GET /api/students?search=&course=&semester=&page=&limit=
+const sortFields = ['name', 'rollNo', 'semester', 'createdAt'];
+
+// GET /api/students?search=&course=&semester=&page=&limit=&sortBy=&order=
 const getStudents = async (req, res) => {
   try {
     const { search, course, semester } = req.query;
     const page = Math.max(parseInt(req.query.page) || 1, 1);
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 50);
+    const sortBy = sortFields.includes(req.query.sortBy) ? req.query.sortBy : 'createdAt';
+    const order = req.query.order === 'asc' ? 1 : -1;
     const filter = {};
 
     if (search) {
@@ -39,7 +43,7 @@ const getStudents = async (req, res) => {
 
     const total = await Student.countDocuments(filter);
     const students = await Student.find(filter)
-      .sort({ createdAt: -1, _id: -1 })
+      .sort({ [sortBy]: order, _id: order })
       .skip((page - 1) * limit)
       .limit(limit);
 
