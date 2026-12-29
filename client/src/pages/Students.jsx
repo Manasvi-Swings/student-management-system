@@ -20,7 +20,8 @@ const sortOptions = [
 function Students() {
   useTitle('Students');
   const [students, setStudents] = useState([]);
-  const [total, setTotal] = useState(0);
+  // null until the first response comes
+  const [total, setTotal] = useState(null);
   const [totalPages, setTotalPages] = useState(1);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
@@ -128,7 +129,7 @@ function Students() {
     <div>
       <div className="page-header">
         <h2>
-          Students <span className="count">({total})</span>
+          Students {total !== null && <span className="count">({total})</span>}
         </h2>
         <Link to="/students/add" className="btn btn-primary">
           + Add Student
@@ -191,13 +192,14 @@ function Students() {
       {message && <p className="success">{message}</p>}
       {error && <p className="error">{error}</p>}
 
-      {loading ? (
-        <p className="loading">Loading students...</p>
+      {/* show "loading" only the first time, after that keep the old list until new data comes */}
+      {total === null ? (
+        !error && <p className="loading">Loading students...</p>
       ) : (
-        <>
+        <div className={loading ? 'fade' : ''}>
           <StudentTable students={students} onDelete={handleDelete} />
           <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
-        </>
+        </div>
       )}
     </div>
   );
