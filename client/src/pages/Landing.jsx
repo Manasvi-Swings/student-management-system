@@ -9,6 +9,7 @@ import dashboardShot from '../assets/screens/dashboard.png';
 import studentsShot from '../assets/screens/feature-students.png';
 import formShot from '../assets/screens/feature-form.png';
 import detailsShot from '../assets/screens/feature-details.png';
+import campusPhoto from '../assets/campus-students.jpg';
 
 const features = [
   {
@@ -168,7 +169,47 @@ function Landing() {
             </div>
           ))}
         </section>
+
+        <section className="photo-band">
+          <img
+            src={campusPhoto}
+            alt="Students sitting together on a college campus"
+            loading="lazy"
+            width="1400"
+            height="933"
+          />
+          <div className="photo-band-content landing-container">
+            <h2>Less paperwork for the college office</h2>
+            <p>
+              Keep student records on one screen instead of registers and spreadsheets,
+              and let the dashboard do the counting.
+            </p>
+            {mainButton}
+          </div>
+        </section>
       </main>
+
+      <footer className="landing-footer">
+        <div className="landing-container footer-inner">
+          <div>
+            <Link to="/" className="landing-brand">
+              <span className="brand-icon">
+                <GraduationCap size={20} />
+              </span>
+              Student Management
+            </Link>
+            <p>A MERN stack project to manage college student records.</p>
+          </div>
+          <div className="footer-links">
+            <a href="https://github.com/Manasvi-Swings/student-management-system" target="_blank" rel="noreferrer">
+              Source code on GitHub
+            </a>
+            <a href="https://www.pexels.com" target="_blank" rel="noreferrer">
+              Photos from Pexels
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
