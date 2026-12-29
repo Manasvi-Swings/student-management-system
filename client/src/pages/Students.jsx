@@ -4,6 +4,7 @@ import { Plus, Search, X } from 'lucide-react';
 import api from '../api/axios';
 import StudentTable from '../components/StudentTable';
 import Pagination from '../components/Pagination';
+import ConfirmDialog from '../components/ConfirmDialog';
 import useTitle from '../hooks/useTitle';
 
 const PAGE_SIZE = 10;
@@ -28,6 +29,8 @@ function Students() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [reload, setReload] = useState(0);
+  const [toDelete, setToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   // message sent from the add / edit / details page
   const location = useLocation();
@@ -102,11 +105,11 @@ function Students() {
     };
   }, [debouncedSearch, course, semester, sort, page, reload]);
 
-  const handleDelete = async student => {
-    if (!window.confirm(`Delete ${student.name} (${student.rollNo})?`)) return;
+  const confirmDelete = async () => {
+    setDeleting(true);
 
     try {
-      await api.delete(`/students/${student._id}`);
+      await api.delete(`/students/${toDelete._id}`);
       setMessage('Student deleted');
       // if the last student of a page is deleted, go to the previous page
       if (students.length === 1 && page > 1) {
@@ -116,6 +119,9 @@ function Students() {
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Could not delete the student');
+    } finally {
+      setDeleting(false);
+      setToDelete(null);
     }
   };
 
@@ -205,9 +211,20 @@ function Students() {
         !error && <p className="loading">Loading students...</p>
       ) : (
         <div className={loading ? 'fade' : ''}>
-          <StudentTable students={students} onDelete={handleDelete} />
+          <StudentTable students={students} onDelete={setToDelete} />
           <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
         </div>
+      )}
+
+      {toDelete && (
+        <ConfirmDialog
+          title="Delete student?"
+          message={`${toDelete.name} (${toDelete.rollNo}) will be removed permanently.`}
+          confirmText="Delete student"
+          busy={deleting}
+          onConfirm={confirmDelete}
+          onCancel={() => setToDelete(null)}
+        />
       )}
     </div>
   );

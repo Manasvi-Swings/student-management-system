@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import api from '../api/axios';
+import ConfirmDialog from '../components/ConfirmDialog';
 import useTitle from '../hooks/useTitle';
 
 const formatDate = date =>
@@ -13,6 +14,8 @@ function StudentDetails() {
   const [student, setStudent] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     api.get(`/students/${id}`)
@@ -22,13 +25,15 @@ function StudentDetails() {
   }, [id]);
 
   const handleDelete = async () => {
-    if (!window.confirm(`Delete ${student.name} (${student.rollNo})?`)) return;
+    setDeleting(true);
 
     try {
       await api.delete(`/students/${id}`);
       navigate('/students', { state: { message: 'Student deleted' } });
     } catch (err) {
       setError(err.response?.data?.message || 'Could not delete the student');
+      setDeleting(false);
+      setShowConfirm(false);
     }
   };
 
@@ -89,11 +94,22 @@ function StudentDetails() {
             <Link to={`/students/${student._id}/edit`} className="btn btn-primary">
               Edit
             </Link>
-            <button className="btn btn-danger" onClick={handleDelete}>
+            <button className="btn btn-danger" onClick={() => setShowConfirm(true)}>
               Delete
             </button>
           </div>
         </div>
+      )}
+
+      {showConfirm && (
+        <ConfirmDialog
+          title="Delete student?"
+          message={`${student.name} (${student.rollNo}) will be removed permanently.`}
+          confirmText="Delete student"
+          busy={deleting}
+          onConfirm={handleDelete}
+          onCancel={() => setShowConfirm(false)}
+        />
       )}
     </div>
   );
