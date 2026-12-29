@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../api/axios';
 import StudentTable from '../components/StudentTable';
 import Pagination from '../components/Pagination';
@@ -90,6 +91,9 @@ function Students() {
         <h2>
           Students <span className="count">({total})</span>
         </h2>
+        <Link to="/students/add" className="btn btn-primary">
+          + Add Student
+        </Link>
       </div>
 
       <div className="filters card">
