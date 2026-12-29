@@ -14,6 +14,32 @@ A MERN stack web app to manage student records. The admin can log in, add, edit,
 - Form validation on both frontend and backend
 - Works on mobile screens
 
+## Screenshots
+
+**Login**
+
+![Login](screenshots/login.png)
+
+**Dashboard**
+
+![Dashboard](screenshots/dashboard.png)
+
+**Students list**
+
+![Students](screenshots/students.png)
+
+**Add student**
+
+![Add Student](screenshots/add-student.png)
+
+**Student details**
+
+![Student Details](screenshots/student-details.png)
+
+**Mobile view**
+
+<img src="screenshots/mobile.png" alt="Mobile view" width="300">
+
 ## Tech Stack
 
 - **Frontend:** React (Vite), React Router, Axios
