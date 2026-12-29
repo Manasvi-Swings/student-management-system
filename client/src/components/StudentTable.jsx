@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Avatar from './Avatar';
 import CourseChip from './CourseChip';
+import SemesterTrack from './SemesterTrack';
 
 function StudentTable({ students, onDelete }) {
   if (students.length === 0) {
@@ -38,7 +39,12 @@ function StudentTable({ students, onDelete }) {
               <td>
                 <CourseChip course={student.course} />
               </td>
-              <td>{student.semester}</td>
+              <td>
+                <div className="sem-cell">
+                  <SemesterTrack semester={student.semester} />
+                  <span className="sem-label">Sem {student.semester}</span>
+                </div>
+              </td>
               <td>{student.phone || '-'}</td>
               <td className="actions">
                 <Link to={`/students/${student._id}/edit`} className="btn btn-small btn-light">

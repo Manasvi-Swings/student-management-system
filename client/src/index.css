@@ -513,6 +513,39 @@ select:focus {
   font-weight: 700;
 }
 
+/* semester track */
+.sem-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.sem-track {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.sem-step {
+  width: 7px;
+  height: 14px;
+  border-radius: 2px;
+  background: #dfe5e1;
+}
+
+.sem-step.done {
+  background: var(--board);
+}
+
+.sem-step.current {
+  background: var(--highlight-dark);
+}
+
+.sem-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .student-cell {
   display: flex;
   align-items: center;
