@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, GraduationCap, Lock, Mail } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Eye, EyeOff, GraduationCap, Lock, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import useTitle from '../hooks/useTitle';
 
@@ -32,7 +32,7 @@ function Login() {
   return (
     <div className="login-page">
       <section className="login-panel">
-        <div className="brand">
+        <Link to="/" className="brand">
           <span className="brand-icon">
             <GraduationCap size={22} />
           </span>
@@ -40,7 +40,7 @@ function Login() {
             <strong>Student Management</strong>
             <small>Admin panel</small>
           </div>
-        </div>
+        </Link>
 
         <div className="login-panel-text">
           <h1>All your college's student records in one place</h1>
@@ -50,6 +50,9 @@ function Login() {
 
       <section className="login-side">
         <form className="login-card" onSubmit={handleSubmit}>
+          <Link to="/" className="back-link">
+            <ArrowLeft size={16} /> Home page
+          </Link>
           <h2>Log in</h2>
           <p className="muted">Use the admin email and password.</p>
 

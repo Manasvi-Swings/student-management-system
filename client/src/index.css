@@ -1757,25 +1757,31 @@ select.invalid {
   min-height: 100vh;
 }
 
-/* green panel with faint ruled lines, like a register page */
+/* campus photo with a green shade, darker at the top and bottom where the text is */
 .login-panel {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 40px 48px;
   background-color: var(--board);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 39px,
-    rgba(255, 255, 255, 0.05) 39px,
-    rgba(255, 255, 255, 0.05) 40px
-  );
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(23, 53, 43, 0.88) 0%,
+      rgba(23, 53, 43, 0.35) 28%,
+      rgba(23, 53, 43, 0.35) 52%,
+      rgba(23, 53, 43, 0.96) 100%
+    ),
+    url('./assets/login-campus.jpg');
+  background-size: cover;
+  background-position: 55% center;
   color: white;
 }
 
 .login-panel .brand {
   padding: 0;
+  color: white;
+  text-decoration: none;
 }
 
 .login-panel-text {
@@ -1787,6 +1793,7 @@ select.invalid {
   font-size: 44px;
   font-weight: 700;
   margin: 0 0 16px;
+  text-wrap: balance;
 }
 
 .login-panel-text p {
