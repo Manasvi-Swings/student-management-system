@@ -240,7 +240,13 @@ function Students() {
       ) : (
         <div className={loading ? 'fade' : ''}>
           <StudentTable students={students} onDelete={setToDelete} />
-          <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            total={total}
+            pageSize={PAGE_SIZE}
+            onPageChange={setPage}
+          />
         </div>
       )}
 
