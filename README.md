@@ -6,6 +6,7 @@ A MERN stack web app to manage student records. The admin can log in, add, edit,
 
 ## Features
 
+- Home page that shows what the app does, with screenshots
 - Admin login with JWT (password is saved as a bcrypt hash)
 - Add, edit, view and delete students
 - Search by name, roll number or email
@@ -19,9 +20,13 @@ A MERN stack web app to manage student records. The admin can log in, add, edit,
 
 ## Screenshots
 
+**Home page**
+
+![Home page](screenshots/home.jpg)
+
 **Login**
 
-![Login](screenshots/login.png)
+![Login](screenshots/login.jpg)
 
 **Dashboard**
 
@@ -48,6 +53,7 @@ A MERN stack web app to manage student records. The admin can log in, add, edit,
 - **Frontend:** React (Vite), React Router, Axios, Lucide icons
 - **Backend:** Node.js, Express
 - **Database:** MongoDB with Mongoose
+- **Photos:** free photos from [Pexels](https://www.pexels.com) (home page and login page)
 - **Deployment:** Render (frontend and backend), MongoDB Atlas (database)
 
 ## Folder Structure
