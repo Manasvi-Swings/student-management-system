@@ -28,7 +28,14 @@ const validate = data => {
 };
 
 function StudentForm({ initialData, onSubmit, submitText, saving }) {
-  const [form, setForm] = useState({ ...emptyForm, ...initialData });
+  // fill the form with the old values when editing
+  const [form, setForm] = useState(() => {
+    const start = { ...emptyForm };
+    Object.keys(emptyForm).forEach(key => {
+      if (initialData && initialData[key] != null) start[key] = String(initialData[key]);
+    });
+    return start;
+  });
   const [errors, setErrors] = useState({});
 
   const handleChange = e => {

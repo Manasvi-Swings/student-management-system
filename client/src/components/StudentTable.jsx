@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 function StudentTable({ students }) {
   if (students.length === 0) {
     return <p className="card empty">No students found</p>;
@@ -14,6 +16,7 @@ function StudentTable({ students }) {
             <th>Semester</th>
             <th>Email</th>
             <th>Phone</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -25,6 +28,11 @@ function StudentTable({ students }) {
               <td>{student.semester}</td>
               <td>{student.email}</td>
               <td>{student.phone || '-'}</td>
+              <td className="actions">
+                <Link to={`/students/${student._id}/edit`} className="btn btn-small btn-light">
+                  Edit
+                </Link>
+              </td>
             </tr>
           ))}
         </tbody>

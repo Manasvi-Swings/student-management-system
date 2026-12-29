@@ -5,6 +5,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
 import AddStudent from './pages/AddStudent';
+import EditStudent from './pages/EditStudent';
 import Login from './pages/Login';
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
           <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/students" element={<ProtectedRoute><Students /></ProtectedRoute>} />
           <Route path="/students/add" element={<ProtectedRoute><AddStudent /></ProtectedRoute>} />
+          <Route path="/students/:id/edit" element={<ProtectedRoute><EditStudent /></ProtectedRoute>} />
         </Routes>
       </main>
     </BrowserRouter>

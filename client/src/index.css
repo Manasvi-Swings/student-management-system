@@ -218,6 +218,19 @@ select:focus {
   background: #f8fafc;
 }
 
+.actions {
+  white-space: nowrap;
+}
+
+.actions .btn {
+  margin-right: 6px;
+}
+
+.btn-small {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
 /* student form */
 .form-page {
   max-width: 750px;
