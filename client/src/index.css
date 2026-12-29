@@ -179,6 +179,15 @@ select:focus {
   flex: 1;
 }
 
+.btn-danger {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
 .btn-light {
   background: #e5e7eb;
   color: #222;

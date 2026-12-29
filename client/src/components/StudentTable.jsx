@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-function StudentTable({ students }) {
+function StudentTable({ students, onDelete }) {
   if (students.length === 0) {
     return <p className="card empty">No students found</p>;
   }
@@ -32,6 +32,9 @@ function StudentTable({ students }) {
                 <Link to={`/students/${student._id}/edit`} className="btn btn-small btn-light">
                   Edit
                 </Link>
+                <button className="btn btn-small btn-danger" onClick={() => onDelete(student)}>
+                  Delete
+                </button>
               </td>
             </tr>
           ))}

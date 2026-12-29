@@ -23,6 +23,7 @@ function Students() {
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reload, setReload] = useState(0);
 
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -76,7 +77,23 @@ function Students() {
     return () => {
       ignore = true;
     };
-  }, [debouncedSearch, course, semester, sort, page]);
+  }, [debouncedSearch, course, semester, sort, page, reload]);
+
+  const handleDelete = async student => {
+    if (!window.confirm(`Delete ${student.name} (${student.rollNo})?`)) return;
+
+    try {
+      await api.delete(`/students/${student._id}`);
+      // if the last student of a page is deleted, go to the previous page
+      if (students.length === 1 && page > 1) {
+        setPage(page - 1);
+      } else {
+        setReload(r => r + 1);
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || 'Could not delete the student');
+    }
+  };
 
   const clearFilters = () => {
     setSearch('');
@@ -155,7 +172,7 @@ function Students() {
         <p className="loading">Loading students...</p>
       ) : (
         <>
-          <StudentTable students={students} />
+          <StudentTable students={students} onDelete={handleDelete} />
           <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
         </>
       )}
