@@ -22,10 +22,12 @@ const sendError = (res, err) => {
 // escape special characters so the search text is used as plain text in regex
 const escapeRegex = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// GET /api/students?search=&course=&semester=
+// GET /api/students?search=&course=&semester=&page=&limit=
 const getStudents = async (req, res) => {
   try {
     const { search, course, semester } = req.query;
+    const page = Math.max(parseInt(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 50);
     const filter = {};
 
     if (search) {
@@ -35,8 +37,18 @@ const getStudents = async (req, res) => {
     if (course) filter.course = course;
     if (semester) filter.semester = semester;
 
-    const students = await Student.find(filter).sort({ createdAt: -1 });
-    res.json(students);
+    const total = await Student.countDocuments(filter);
+    const students = await Student.find(filter)
+      .sort({ createdAt: -1, _id: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit);
+
+    res.json({
+      students,
+      total,
+      page,
+      totalPages: Math.ceil(total / limit)
+    });
   } catch (err) {
     sendError(res, err);
   }
