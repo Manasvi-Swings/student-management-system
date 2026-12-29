@@ -204,6 +204,32 @@ select:focus {
   background: #d1d5db;
 }
 
+/* dashboard */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #2563eb;
+}
+
+.stat-card span {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.stat-card h3 {
+  margin: 8px 0 0;
+  font-size: 28px;
+}
+
 /* table */
 .table-wrapper {
   background: white;
