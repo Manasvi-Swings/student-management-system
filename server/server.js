@@ -2,6 +2,7 @@ const express = require('express');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const studentRoutes = require('./routes/studentRoutes');
+const authRoutes = require('./routes/authRoutes');
 
 dotenv.config();
 connectDB();
@@ -15,6 +16,7 @@ app.get('/', (req, res) => {
   res.send('Student Management System API is running');
 });
 
+app.use('/api/auth', authRoutes);
 app.use('/api/students', studentRoutes);
 
 app.listen(PORT, () => {
