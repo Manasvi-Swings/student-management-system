@@ -57,10 +57,12 @@ student-management-system/
   client/                 React frontend
     src/
       api/                axios instance
-      components/         Navbar, StudentForm, StudentTable, Pagination, ProtectedRoute
+      components/         Sidebar, Layout, StudentTable, StudentForm, Pagination, ConfirmDialog,
+                          Toast, EmptyState, Avatar, CourseChip, SemesterTrack, ProtectedRoute
       context/            AuthContext (login state)
       hooks/              useTitle
       pages/              Login, Dashboard, Students, AddStudent, EditStudent, StudentDetails, NotFound
+      utils/              colour for each course
   server/                 Express backend
     config/               database connection
     controllers/          student and auth logic
