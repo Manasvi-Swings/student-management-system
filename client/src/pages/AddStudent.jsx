@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import api from '../api/axios';
 import StudentForm from '../components/StudentForm';
 import useTitle from '../hooks/useTitle';
@@ -25,13 +26,16 @@ function AddStudent() {
 
   return (
     <div className="form-page">
+      <Link to="/students" className="back-link">
+        <ArrowLeft size={16} /> All students
+      </Link>
       <div className="page-header">
-        <h2>Add Student</h2>
+        <h2>Add student</h2>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
-      <StudentForm onSubmit={handleSubmit} submitText="Add Student" saving={saving} />
+      <StudentForm onSubmit={handleSubmit} submitText="Add student" saving={saving} />
     </div>
   );
 }

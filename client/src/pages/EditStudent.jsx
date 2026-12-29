@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import api from '../api/axios';
 import StudentForm from '../components/StudentForm';
 import useTitle from '../hooks/useTitle';
@@ -37,17 +38,20 @@ function EditStudent() {
 
   return (
     <div className="form-page">
+      <Link to={student ? `/students/${id}` : '/students'} className="back-link">
+        <ArrowLeft size={16} /> {student ? student.name : 'All students'}
+      </Link>
       <div className="page-header">
-        <h2>Edit Student</h2>
+        <h2>Edit student</h2>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       {student && (
         <StudentForm
           initialData={student}
           onSubmit={handleSubmit}
-          submitText="Save Changes"
+          submitText="Save changes"
           saving={saving}
         />
       )}

@@ -618,7 +618,128 @@ select:focus {
 
 /* student form */
 .form-page {
-  max-width: 750px;
+  max-width: 920px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--ink);
+}
+
+.student-form {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+/* each section: title on the left, fields on the right */
+.form-section {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  padding: 10px 24px 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.form-section-head h3 {
+  margin: 18px 0 6px;
+}
+
+.form-section-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.help-text {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+}
+
+/* browsers ignore the top margin of a legend, so the space is put on the fieldset */
+fieldset {
+  min-width: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  border: none;
+}
+
+legend {
+  padding: 0;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* radio buttons shown as a row of buttons */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seg {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 40px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.seg:hover {
+  background: #eef1ee;
+}
+
+.seg:focus-within {
+  outline: 2px solid var(--board);
+  outline-offset: 2px;
+}
+
+.seg.active {
+  background: var(--board);
+  border-color: var(--board);
+  color: white;
+}
+
+.segmented.invalid .seg {
+  border-color: var(--danger);
 }
 
 .field-error {
@@ -1130,8 +1251,13 @@ select.invalid {
 
   .dashboard-grid,
   .form-grid,
-  .details-grid {
+  .details-grid,
+  .form-section {
     grid-template-columns: 1fr;
+  }
+
+  .form-section {
+    gap: 0;
   }
 
   .filters {
