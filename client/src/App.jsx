@@ -8,6 +8,7 @@ import AddStudent from './pages/AddStudent';
 import EditStudent from './pages/EditStudent';
 import StudentDetails from './pages/StudentDetails';
 import Login from './pages/Login';
+import Landing from './pages/Landing';
 import NotFound from './pages/NotFound';
 
 function App() {
@@ -16,14 +17,15 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Landing />} />
         <Route
           path="/login"
-          element={!loading && admin ? <Navigate to="/" replace /> : <Login />}
+          element={!loading && admin ? <Navigate to="/dashboard" replace /> : <Login />}
         />
 
         {/* pages with the sidebar, only for a logged in admin */}
         <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/students" element={<Students />} />
           <Route path="/students/add" element={<AddStudent />} />
           <Route path="/students/:id" element={<StudentDetails />} />

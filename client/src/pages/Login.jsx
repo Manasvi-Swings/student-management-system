@@ -21,7 +21,7 @@ function Login() {
 
     try {
       await login(email, password);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Could not log in, please try again');
     } finally {

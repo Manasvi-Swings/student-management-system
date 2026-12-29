@@ -12,7 +12,7 @@ function NotFound() {
         <h2>Page not found</h2>
         <p>The address may be wrong, or the page was removed.</p>
         <Link to="/" className="btn btn-primary">
-          <Home size={18} /> Go to dashboard
+          <Home size={18} /> Go to home page
         </Link>
       </div>
     </div>

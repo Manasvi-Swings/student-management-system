@@ -47,7 +47,7 @@ function Sidebar() {
         </div>
 
         <nav className="side-nav">
-          <NavLink to="/" end onClick={closeMenu}>
+          <NavLink to="/dashboard" onClick={closeMenu}>
             <LayoutDashboard size={18} /> Dashboard
           </NavLink>
           <Link
