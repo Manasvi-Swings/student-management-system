@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Plus, Search, X } from 'lucide-react';
+import { Plus, Search, SearchX, Users, X } from 'lucide-react';
 import api from '../api/axios';
 import StudentTable from '../components/StudentTable';
 import Pagination from '../components/Pagination';
 import ConfirmDialog from '../components/ConfirmDialog';
 import Toast from '../components/Toast';
+import EmptyState from '../components/EmptyState';
+import TableSkeleton from '../components/TableSkeleton';
 import useTitle from '../hooks/useTitle';
 
 const PAGE_SIZE = 10;
@@ -126,6 +128,8 @@ function Students() {
     }
   };
 
+  const hasFilters = Boolean(search || course || semester);
+
   const clearFilters = () => {
     setSearch('');
     setCourse('');
@@ -197,7 +201,7 @@ function Students() {
           ))}
         </select>
 
-        {(search || course || semester) && (
+        {hasFilters && (
           <button className="btn btn-light" onClick={clearFilters}>
             <X size={16} /> Clear
           </button>
@@ -208,7 +212,31 @@ function Students() {
 
       {/* show "loading" only the first time, after that keep the old list until new data comes */}
       {total === null ? (
-        !error && <p className="loading">Loading students...</p>
+        !error && <TableSkeleton />
+      ) : students.length === 0 ? (
+        hasFilters ? (
+          <EmptyState
+            icon={<SearchX size={26} />}
+            title="No students match your search"
+            text="Try another name or roll number, or clear the filters."
+            action={
+              <button className="btn btn-light" onClick={clearFilters}>
+                <X size={16} /> Clear filters
+              </button>
+            }
+          />
+        ) : (
+          <EmptyState
+            icon={<Users size={26} />}
+            title="No students yet"
+            text="Students you add will show up here."
+            action={
+              <Link to="/students/add" className="btn btn-primary">
+                <Plus size={18} /> Add student
+              </Link>
+            }
+          />
+        )
       ) : (
         <div className={loading ? 'fade' : ''}>
           <StudentTable students={students} onDelete={setToDelete} />

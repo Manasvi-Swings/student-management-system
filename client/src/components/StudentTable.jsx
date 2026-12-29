@@ -5,10 +5,6 @@ import CourseChip from './CourseChip';
 import SemesterTrack from './SemesterTrack';
 
 function StudentTable({ students, onDelete }) {
-  if (students.length === 0) {
-    return <p className="card empty">No students found</p>;
-  }
-
   return (
     <div className="table-wrapper">
       <table className="table">
