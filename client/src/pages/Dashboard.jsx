@@ -19,6 +19,10 @@ function Dashboard() {
 
   const genderCount = gender => stats.byGender.find(g => g.gender === gender)?.count || 0;
 
+  // bar width is based on the biggest count
+  const maxCourse = Math.max(...stats.byCourse.map(c => c.count), 1);
+  const maxSemester = Math.max(...stats.bySemester.map(s => s.count), 1);
+
   return (
     <div>
       <div className="page-header">
@@ -46,6 +50,52 @@ function Dashboard() {
           <h3>{genderCount('Female')}</h3>
         </div>
       </div>
+
+      {stats.total === 0 ? (
+        <p className="card empty">
+          No students yet. <Link to="/students/add">Add the first student</Link>
+        </p>
+      ) : (
+        <div className="dashboard-grid">
+          <div className="card">
+            <h3>Students by Course</h3>
+            {stats.byCourse.map(c => (
+              <div className="bar-row" key={c.course}>
+                <span className="bar-label">{c.course}</span>
+                <div className="bar">
+                  <div className="bar-fill" style={{ width: `${(c.count / maxCourse) * 100}%` }}></div>
+                </div>
+                <span className="bar-count">{c.count}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="card">
+            <h3>Students by Semester</h3>
+            {stats.bySemester.map(s => (
+              <div className="bar-row" key={s.semester}>
+                <span className="bar-label">Semester {s.semester}</span>
+                <div className="bar">
+                  <div className="bar-fill green" style={{ width: `${(s.count / maxSemester) * 100}%` }}></div>
+                </div>
+                <span className="bar-count">{s.count}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="card">
+            <h3>Recently Added</h3>
+            <ul className="recent-list">
+              {stats.recent.map(s => (
+                <li key={s._id}>
+                  <Link to={`/students/${s._id}`} className="name-link">{s.name}</Link>
+                  <span>{s.rollNo} - {s.course}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -230,6 +230,71 @@ select:focus {
   font-size: 28px;
 }
 
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.dashboard-grid h3 {
+  margin: 0 0 15px;
+  font-size: 17px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.bar-label {
+  width: 95px;
+}
+
+.bar {
+  flex: 1;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 6px;
+}
+
+.bar-fill.green {
+  background: #16a34a;
+}
+
+.bar-count {
+  width: 25px;
+  text-align: right;
+  font-weight: bold;
+}
+
+.recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recent-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+.recent-list li span {
+  color: #6b7280;
+}
+
 /* table */
 .table-wrapper {
   background: white;
