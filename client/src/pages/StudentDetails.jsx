@@ -24,7 +24,7 @@ function StudentDetails() {
 
     try {
       await api.delete(`/students/${id}`);
-      navigate('/students');
+      navigate('/students', { state: { message: 'Student deleted' } });
     } catch (err) {
       setError(err.response?.data?.message || 'Could not delete the student');
     }

@@ -24,7 +24,7 @@ function EditStudent() {
 
     try {
       await api.put(`/students/${id}`, data);
-      navigate('/students');
+      navigate('/students', { state: { message: 'Student updated successfully' } });
     } catch (err) {
       setError(err.response?.data?.message || 'Could not update the student');
       setSaving(false);

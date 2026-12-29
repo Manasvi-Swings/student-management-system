@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import StudentTable from '../components/StudentTable';
 import Pagination from '../components/Pagination';
@@ -24,6 +24,25 @@ function Students() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [reload, setReload] = useState(0);
+
+  // message sent from the add / edit / details page
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [message, setMessage] = useState(location.state?.message || '');
+
+  // remove the message from history so it does not show again on refresh
+  useEffect(() => {
+    if (location.state?.message) {
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location, navigate]);
+
+  // hide the message after 3 seconds
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(''), 3000);
+    return () => clearTimeout(timer);
+  }, [message]);
 
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -84,6 +103,7 @@ function Students() {
 
     try {
       await api.delete(`/students/${student._id}`);
+      setMessage('Student deleted');
       // if the last student of a page is deleted, go to the previous page
       if (students.length === 1 && page > 1) {
         setPage(page - 1);
@@ -166,6 +186,7 @@ function Students() {
         )}
       </div>
 
+      {message && <p className="success">{message}</p>}
       {error && <p className="error">{error}</p>}
 
       {loading ? (

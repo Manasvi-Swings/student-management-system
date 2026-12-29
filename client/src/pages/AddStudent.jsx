@@ -14,7 +14,7 @@ function AddStudent() {
 
     try {
       await api.post('/students', data);
-      navigate('/students');
+      navigate('/students', { state: { message: 'Student added successfully' } });
     } catch (err) {
       setError(err.response?.data?.message || 'Could not add the student');
       setSaving(false);
