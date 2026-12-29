@@ -164,6 +164,13 @@ select:focus {
   color: #6b7280;
 }
 
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 12px;
+}
+
 /* table */
 .table-wrapper {
   background: white;

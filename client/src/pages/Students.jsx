@@ -8,15 +8,38 @@ function Students() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  // wait until the user stops typing before searching
   useEffect(() => {
-    api.get('/students')
+    const timer = setTimeout(() => setDebouncedSearch(search.trim()), 400);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  useEffect(() => {
+    let ignore = false;
+    setLoading(true);
+    setError('');
+
+    api.get('/students', { params: { search: debouncedSearch } })
       .then(res => {
+        if (ignore) return;
         setStudents(res.data.students);
         setTotal(res.data.total);
       })
-      .catch(err => setError(err.response?.data?.message || 'Could not load students'))
-      .finally(() => setLoading(false));
-  }, []);
+      .catch(err => {
+        if (!ignore) setError(err.response?.data?.message || 'Could not load students');
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+
+    // ignore old responses if the search changes again
+    return () => {
+      ignore = true;
+    };
+  }, [debouncedSearch]);
 
   return (
     <div>
@@ -24,6 +47,15 @@ function Students() {
         <h2>
           Students <span className="count">({total})</span>
         </h2>
+      </div>
+
+      <div className="filters card">
+        <input
+          type="text"
+          placeholder="Search by name, roll no or email"
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+        />
       </div>
 
       {error && <p className="error">{error}</p>}
