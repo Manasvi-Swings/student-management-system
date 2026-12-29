@@ -68,6 +68,40 @@ const getCourses = async (req, res) => {
   }
 };
 
+// GET /api/students/stats - numbers for the dashboard
+const getStats = async (req, res) => {
+  try {
+    const total = await Student.countDocuments();
+
+    const byCourse = await Student.aggregate([
+      { $group: { _id: '$course', count: { $sum: 1 } } },
+      { $project: { _id: 0, course: '$_id', count: 1 } },
+      { $sort: { count: -1, course: 1 } }
+    ]);
+
+    const bySemester = await Student.aggregate([
+      { $group: { _id: '$semester', count: { $sum: 1 } } },
+      { $project: { _id: 0, semester: '$_id', count: 1 } },
+      { $sort: { semester: 1 } }
+    ]);
+
+    const byGender = await Student.aggregate([
+      { $group: { _id: '$gender', count: { $sum: 1 } } },
+      { $project: { _id: 0, gender: '$_id', count: 1 } },
+      { $sort: { gender: 1 } }
+    ]);
+
+    const recent = await Student.find()
+      .sort({ createdAt: -1, _id: -1 })
+      .limit(5)
+      .select('name rollNo course createdAt');
+
+    res.json({ total, byCourse, bySemester, byGender, recent });
+  } catch (err) {
+    sendError(res, err);
+  }
+};
+
 // GET /api/students/:id
 const getStudentById = async (req, res) => {
   try {
@@ -117,6 +151,7 @@ const deleteStudent = async (req, res) => {
 module.exports = {
   getStudents,
   getCourses,
+  getStats,
   getStudentById,
   addStudent,
   updateStudent,
