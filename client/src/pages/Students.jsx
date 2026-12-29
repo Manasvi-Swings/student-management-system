@@ -5,6 +5,7 @@ import api from '../api/axios';
 import StudentTable from '../components/StudentTable';
 import Pagination from '../components/Pagination';
 import ConfirmDialog from '../components/ConfirmDialog';
+import Toast from '../components/Toast';
 import useTitle from '../hooks/useTitle';
 
 const PAGE_SIZE = 10;
@@ -203,7 +204,6 @@ function Students() {
         )}
       </div>
 
-      {message && <p className="success">{message}</p>}
       {error && <p className="error">{error}</p>}
 
       {/* show "loading" only the first time, after that keep the old list until new data comes */}
@@ -215,6 +215,8 @@ function Students() {
           <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
         </div>
       )}
+
+      <Toast message={message} />
 
       {toDelete && (
         <ConfirmDialog
