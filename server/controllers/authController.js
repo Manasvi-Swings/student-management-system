@@ -27,4 +27,9 @@ const login = async (req, res) => {
   }
 };
 
-module.exports = { login };
+// GET /api/auth/me - details of the logged in admin
+const getMe = (req, res) => {
+  res.json(req.admin);
+};
+
+module.exports = { login, getMe };
