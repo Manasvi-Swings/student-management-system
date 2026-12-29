@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Plus, Users } from 'lucide-react';
 import api from '../api/axios';
+import Avatar from '../components/Avatar';
+import CourseChip from '../components/CourseChip';
+import EmptyState from '../components/EmptyState';
+import { getCourseColor } from '../utils/courseColors';
 import useTitle from '../hooks/useTitle';
+
+const formatDate = date =>
+  new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 
 function Dashboard() {
   useTitle('Dashboard');
@@ -21,82 +29,114 @@ function Dashboard() {
 
   const genderCount = gender => stats.byGender.find(g => g.gender === gender)?.count || 0;
 
-  // bar width is based on the biggest count
-  const maxCourse = Math.max(...stats.byCourse.map(c => c.count), 1);
-  const maxSemester = Math.max(...stats.bySemester.map(s => s.count), 1);
+  // all 8 semesters, even the ones with no students
+  const semesterCounts = [1, 2, 3, 4, 5, 6, 7, 8].map(s => ({
+    semester: s,
+    count: stats.bySemester.find(item => item.semester === s)?.count || 0
+  }));
+  const maxSemester = Math.max(...semesterCounts.map(s => s.count), 1);
 
   return (
     <div>
       <div className="page-header">
-        <h2>Dashboard</h2>
+        <div>
+          <h2>Dashboard</h2>
+          <p className="muted page-sub">Overview of all student records</p>
+        </div>
         <Link to="/students/add" className="btn btn-primary">
-          + Add Student
+          <Plus size={18} /> Add student
         </Link>
       </div>
 
-      <div className="stats">
-        <div className="stat-card">
-          <span>Total Students</span>
-          <h3>{stats.total}</h3>
-        </div>
-        <div className="stat-card">
-          <span>Courses</span>
-          <h3>{stats.byCourse.length}</h3>
-        </div>
-        <div className="stat-card">
-          <span>Male</span>
-          <h3>{genderCount('Male')}</h3>
-        </div>
-        <div className="stat-card">
-          <span>Female</span>
-          <h3>{genderCount('Female')}</h3>
-        </div>
-      </div>
-
       {stats.total === 0 ? (
-        <p className="card empty">
-          No students yet. <Link to="/students/add">Add the first student</Link>
-        </p>
+        <EmptyState
+          icon={<Users size={26} />}
+          title="No students yet"
+          text="Add students to see the numbers here."
+          action={
+            <Link to="/students/add" className="btn btn-primary">
+              <Plus size={18} /> Add student
+            </Link>
+          }
+        />
       ) : (
-        <div className="dashboard-grid">
-          <div className="card">
-            <h3>Students by Course</h3>
-            {stats.byCourse.map(c => (
-              <div className="bar-row" key={c.course}>
-                <span className="bar-label">{c.course}</span>
-                <div className="bar">
-                  <div className="bar-fill" style={{ width: `${(c.count / maxCourse) * 100}%` }}></div>
-                </div>
-                <span className="bar-count">{c.count}</span>
-              </div>
-            ))}
-          </div>
+        <>
+          <section className="card overview">
+            <div className="overview-total">
+              <span className="big-number">{stats.total}</span>
+              <p>
+                <strong>students</strong> in {stats.byCourse.length} courses
+              </p>
+              <ul className="gender-list">
+                <li><b>{genderCount('Female')}</b> female</li>
+                <li><b>{genderCount('Male')}</b> male</li>
+                {genderCount('Other') > 0 && <li><b>{genderCount('Other')}</b> other</li>}
+              </ul>
+            </div>
 
-          <div className="card">
-            <h3>Students by Semester</h3>
-            {stats.bySemester.map(s => (
-              <div className="bar-row" key={s.semester}>
-                <span className="bar-label">Semester {s.semester}</span>
-                <div className="bar">
-                  <div className="bar-fill green" style={{ width: `${(s.count / maxSemester) * 100}%` }}></div>
-                </div>
-                <span className="bar-count">{s.count}</span>
+            <div className="overview-courses">
+              <h3>Course mix</h3>
+              <div
+                className="course-bar"
+                role="img"
+                aria-label={stats.byCourse.map(c => `${c.course} ${c.count}`).join(', ')}
+              >
+                {stats.byCourse.map(c => (
+                  <span
+                    key={c.course}
+                    style={{ flexGrow: c.count, background: getCourseColor(c.course).bar }}
+                  ></span>
+                ))}
               </div>
-            ))}
-          </div>
+              <ul className="course-legend">
+                {stats.byCourse.map(c => (
+                  <li key={c.course}>
+                    <span className="legend-dot" style={{ background: getCourseColor(c.course).bar }}></span>
+                    {c.course}
+                    <b>{c.count}</b>
+                    <span className="legend-percent">{Math.round((c.count / stats.total) * 100)}%</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
 
-          <div className="card">
-            <h3>Recently Added</h3>
-            <ul className="recent-list">
-              {stats.recent.map(s => (
-                <li key={s._id}>
-                  <Link to={`/students/${s._id}`} className="name-link">{s.name}</Link>
-                  <span>{s.rollNo} - {s.course}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="dashboard-grid">
+            <section className="card">
+              <h3>Students by semester</h3>
+              <div className="sem-chart">
+                {semesterCounts.map(s => (
+                  <div className="sem-col" key={s.semester}>
+                    <span className="sem-count">{s.count}</span>
+                    <div className="sem-bar-area">
+                      <div className="sem-bar" style={{ height: `${(s.count / maxSemester) * 100}%` }}></div>
+                    </div>
+                    <span className="sem-name">Sem {s.semester}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="card">
+              <div className="card-head">
+                <h3>Recently added</h3>
+                <Link to="/students" className="text-link">View all</Link>
+              </div>
+              <ul className="recent-list">
+                {stats.recent.map(s => (
+                  <li key={s._id}>
+                    <Avatar name={s.name} course={s.course} size={34} />
+                    <div className="recent-name">
+                      <Link to={`/students/${s._id}`} className="name-link">{s.name}</Link>
+                      <small>{s.rollNo}, added {formatDate(s.createdAt)}</small>
+                    </div>
+                    <CourseChip course={s.course} />
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
-        </div>
+        </>
       )}
     </div>
   );
