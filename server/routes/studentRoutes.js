@@ -8,8 +8,12 @@ const {
   updateStudent,
   deleteStudent
 } = require('../controllers/studentController');
+const { protect } = require('../middleware/auth');
 
 const router = express.Router();
+
+// all student routes need login
+router.use(protect);
 
 router.get('/', getStudents);
 router.post('/', addStudent);
