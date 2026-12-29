@@ -5,9 +5,10 @@ const connectDB = require('./config/db');
 const studentRoutes = require('./routes/studentRoutes');
 const authRoutes = require('./routes/authRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
+const createDefaultAdmin = require('./utils/createDefaultAdmin');
 
 dotenv.config();
-connectDB();
+connectDB().then(createDefaultAdmin);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
