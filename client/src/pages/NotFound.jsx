@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import useTitle from '../hooks/useTitle';
 
 function NotFound() {
+  useTitle('Page Not Found');
   return (
     <div className="card not-found">
       <h2>404</h2>

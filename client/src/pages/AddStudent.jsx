@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import StudentForm from '../components/StudentForm';
+import useTitle from '../hooks/useTitle';
 
 function AddStudent() {
+  useTitle('Add Student');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const navigate = useNavigate();

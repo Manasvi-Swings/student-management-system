@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import api from '../api/axios';
+import useTitle from '../hooks/useTitle';
 
 const formatDate = date =>
   new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
 function StudentDetails() {
+  useTitle('Student Details');
   const { id } = useParams();
   const navigate = useNavigate();
   const [student, setStudent] = useState(null);

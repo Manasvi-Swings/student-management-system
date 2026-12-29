@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../api/axios';
 import StudentForm from '../components/StudentForm';
+import useTitle from '../hooks/useTitle';
 
 function EditStudent() {
+  useTitle('Edit Student');
   const { id } = useParams();
   const navigate = useNavigate();
   const [student, setStudent] = useState(null);

@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import StudentTable from '../components/StudentTable';
 import Pagination from '../components/Pagination';
+import useTitle from '../hooks/useTitle';
 
 const PAGE_SIZE = 10;
 
@@ -17,6 +18,7 @@ const sortOptions = [
 ];
 
 function Students() {
+  useTitle('Students');
   const [students, setStudents] = useState([]);
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
