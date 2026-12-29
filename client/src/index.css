@@ -39,6 +39,29 @@ h2 {
   font-weight: bold;
 }
 
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.admin-name {
+  margin-left: 24px;
+  color: #bfdbfe;
+  font-size: 14px;
+}
+
+.navbar .btn-logout {
+  margin-left: 12px;
+  padding: 6px 12px;
+  background: transparent;
+  color: white;
+  border: 1px solid #bfdbfe;
+}
+
+.navbar .btn-logout:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 .nav-links a {
   color: #dbeafe;
   text-decoration: none;
