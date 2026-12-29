@@ -22,7 +22,7 @@ function AddStudent() {
   };
 
   return (
-    <div>
+    <div className="form-page">
       <div className="page-header">
         <h2>Add Student</h2>
       </div>

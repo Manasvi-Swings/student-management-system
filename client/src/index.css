@@ -219,8 +219,19 @@ select:focus {
 }
 
 /* student form */
-.student-form {
+.form-page {
   max-width: 750px;
+}
+
+.field-error {
+  color: #b91c1c;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+input.invalid,
+select.invalid {
+  border-color: #dc2626;
 }
 
 .form-grid {
