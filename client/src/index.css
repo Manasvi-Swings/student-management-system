@@ -12,8 +12,6 @@
   --highlight-dark: #ddb22f;
   --danger: #c2412d;
   --danger-bg: #fbeae6;
-  --success: #2f7d57;
-  --success-bg: #e3f2ea;
   --radius-lg: 14px;
   --radius: 8px;
   --font-display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
@@ -260,13 +258,6 @@ h3 {
   border-radius: var(--radius);
 }
 
-.success {
-  background: var(--success-bg);
-  color: var(--success);
-  padding: 10px 14px;
-  border-radius: var(--radius);
-}
-
 label {
   display: block;
   font-size: 13px;
@@ -358,11 +349,6 @@ select:focus {
   font-size: 20px;
 }
 
-.empty {
-  text-align: center;
-  color: var(--muted);
-}
-
 .filters {
   display: flex;
   gap: 10px;
@@ -383,6 +369,9 @@ select:focus {
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
@@ -617,7 +606,9 @@ select:focus {
 }
 
 /* table */
+/* position: relative keeps hidden labels inside the scroll box on small screens */
 .table-wrapper {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -753,10 +744,6 @@ select:focus {
   color: var(--danger);
 }
 
-.btn-small {
-  padding: 5px 10px;
-  font-size: 13px;
-}
 
 /* student form */
 .form-page {
