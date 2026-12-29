@@ -10,9 +10,12 @@ A MERN stack web app to manage student records. The admin can log in, add, edit,
 - Add, edit, view and delete students
 - Search by name, roll number or email
 - Filter by course and semester, sorting and pagination
-- Dashboard with total students, course wise and semester wise counts and recently added students
+- Dashboard with total students, course mix, semester wise counts and recently added students
+- Every course has its own colour, and each student's semester is shown as a progress track
 - Form validation on both frontend and backend
-- Works on mobile screens
+- Confirm box before deleting, toast messages after saving and loading placeholders
+- Sidebar layout that turns into a menu on mobile screens
+- Keyboard friendly (visible focus, labels for icon buttons)
 
 ## Screenshots
 
@@ -42,7 +45,7 @@ A MERN stack web app to manage student records. The admin can log in, add, edit,
 
 ## Tech Stack
 
-- **Frontend:** React (Vite), React Router, Axios
+- **Frontend:** React (Vite), React Router, Axios, Lucide icons
 - **Backend:** Node.js, Express
 - **Database:** MongoDB with Mongoose
 - **Deployment:** Render (frontend and backend), MongoDB Atlas (database)
