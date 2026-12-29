@@ -22,16 +22,18 @@ const sendError = (res, err) => {
 // escape special characters so the search text is used as plain text in regex
 const escapeRegex = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// GET /api/students?search=
+// GET /api/students?search=&course=&semester=
 const getStudents = async (req, res) => {
   try {
-    const { search } = req.query;
+    const { search, course, semester } = req.query;
     const filter = {};
 
     if (search) {
       const regex = new RegExp(escapeRegex(search.trim()), 'i');
       filter.$or = [{ name: regex }, { rollNo: regex }, { email: regex }];
     }
+    if (course) filter.course = course;
+    if (semester) filter.semester = semester;
 
     const students = await Student.find(filter).sort({ createdAt: -1 });
     res.json(students);
