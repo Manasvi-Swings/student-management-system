@@ -8,6 +8,7 @@ import AddStudent from './pages/AddStudent';
 import EditStudent from './pages/EditStudent';
 import StudentDetails from './pages/StudentDetails';
 import Login from './pages/Login';
+import NotFound from './pages/NotFound';
 
 function App() {
   const { admin, loading } = useAuth();
@@ -26,6 +27,7 @@ function App() {
           <Route path="/students/add" element={<ProtectedRoute><AddStudent /></ProtectedRoute>} />
           <Route path="/students/:id" element={<ProtectedRoute><StudentDetails /></ProtectedRoute>} />
           <Route path="/students/:id/edit" element={<ProtectedRoute><EditStudent /></ProtectedRoute>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </BrowserRouter>
