@@ -146,6 +146,54 @@ select:focus {
   background: #1d4ed8;
 }
 
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.count {
+  color: #6b7280;
+  font-weight: normal;
+  font-size: 18px;
+}
+
+.empty {
+  text-align: center;
+  color: #6b7280;
+}
+
+/* table */
+.table-wrapper {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th {
+  background: #f1f5f9;
+  text-align: left;
+  padding: 12px;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.table tbody tr:hover {
+  background: #f8fafc;
+}
+
 /* login */
 .login-page {
   display: flex;
