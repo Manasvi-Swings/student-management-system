@@ -1,12 +1,31 @@
 const Student = require('../models/Student');
 
+// send a clear message for common mongoose errors
+const sendError = (res, err) => {
+  if (err.name === 'ValidationError') {
+    const messages = Object.values(err.errors).map(e =>
+      e.name === 'CastError' ? `Invalid value for ${e.path}` : e.message
+    );
+    return res.status(400).json({ message: messages.join(', ') });
+  }
+  if (err.code === 11000) {
+    return res.status(400).json({ message: 'Roll number already exists' });
+  }
+  if (err.name === 'CastError') {
+    const message = err.path === '_id' ? 'Invalid student id' : `Invalid value for ${err.path}`;
+    return res.status(400).json({ message });
+  }
+  console.log(err);
+  res.status(500).json({ message: 'Something went wrong' });
+};
+
 // GET /api/students
 const getStudents = async (req, res) => {
   try {
     const students = await Student.find().sort({ createdAt: -1 });
     res.json(students);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendError(res, err);
   }
 };
 
@@ -17,7 +36,7 @@ const getStudentById = async (req, res) => {
     if (!student) return res.status(404).json({ message: 'Student not found' });
     res.json(student);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendError(res, err);
   }
 };
 
@@ -27,7 +46,7 @@ const addStudent = async (req, res) => {
     const student = await Student.create(req.body);
     res.status(201).json(student);
   } catch (err) {
-    res.status(400).json({ message: err.message });
+    sendError(res, err);
   }
 };
 
@@ -41,7 +60,7 @@ const updateStudent = async (req, res) => {
     if (!student) return res.status(404).json({ message: 'Student not found' });
     res.json(student);
   } catch (err) {
-    res.status(400).json({ message: err.message });
+    sendError(res, err);
   }
 };
 
@@ -52,7 +71,7 @@ const deleteStudent = async (req, res) => {
     if (!student) return res.status(404).json({ message: 'Student not found' });
     res.json({ message: 'Student deleted' });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendError(res, err);
   }
 };
 
