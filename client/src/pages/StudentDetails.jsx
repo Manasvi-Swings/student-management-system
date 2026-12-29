@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, CalendarPlus, Clock, Mail, MapPin, Pencil, Phone, Trash2, User } from 'lucide-react';
 import api from '../api/axios';
+import Avatar from '../components/Avatar';
+import CourseChip from '../components/CourseChip';
 import ConfirmDialog from '../components/ConfirmDialog';
+import { getCourseColor } from '../utils/courseColors';
 import useTitle from '../hooks/useTitle';
 
 const formatDate = date =>
@@ -41,63 +45,76 @@ function StudentDetails() {
 
   return (
     <div className="form-page">
-      <div className="page-header">
-        <h2>Student Details</h2>
-        <Link to="/students" className="btn btn-light">
-          Back
-        </Link>
-      </div>
+      <Link to="/students" className="back-link">
+        <ArrowLeft size={16} /> All students
+      </Link>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       {student && (
-        <div className="card">
-          <h3 className="student-name">{student.name}</h3>
-          <p className="muted">{student.rollNo}</p>
-
-          <div className="details-grid">
-            <div>
-              <span>Email</span>
-              <p>{student.email}</p>
+        <div className="card profile-card" style={{ borderTopColor: getCourseColor(student.course).bar }}>
+          <div className="profile-top">
+            <Avatar name={student.name} course={student.course} size={72} />
+            <div className="profile-name">
+              <h2 className="student-name">{student.name}</h2>
+              <div className="profile-meta">
+                <span className="roll-badge">{student.rollNo}</span>
+                <CourseChip course={student.course} />
+              </div>
             </div>
-            <div>
-              <span>Phone</span>
-              <p>{student.phone || '-'}</p>
-            </div>
-            <div>
-              <span>Course</span>
-              <p>{student.course}</p>
-            </div>
-            <div>
-              <span>Semester</span>
-              <p>{student.semester}</p>
-            </div>
-            <div>
-              <span>Gender</span>
-              <p>{student.gender || '-'}</p>
-            </div>
-            <div>
-              <span>City</span>
-              <p>{student.city || '-'}</p>
-            </div>
-            <div>
-              <span>Added on</span>
-              <p>{formatDate(student.createdAt)}</p>
-            </div>
-            <div>
-              <span>Last updated</span>
-              <p>{formatDate(student.updatedAt)}</p>
+            <div className="profile-actions">
+              <Link to={`/students/${student._id}/edit`} className="btn btn-light">
+                <Pencil size={16} /> Edit
+              </Link>
+              <button className="btn btn-danger-light" onClick={() => setShowConfirm(true)}>
+                <Trash2 size={16} /> Delete
+              </button>
             </div>
           </div>
 
-          <div className="form-actions">
-            <Link to={`/students/${student._id}/edit`} className="btn btn-primary">
-              Edit
-            </Link>
-            <button className="btn btn-danger" onClick={() => setShowConfirm(true)}>
-              Delete
-            </button>
+          <div className="semester-progress">
+            <h3>Semester progress</h3>
+            <ol className="timeline">
+              {[1, 2, 3, 4, 5, 6, 7, 8].map(s => {
+                let className = '';
+                if (s < student.semester) className = 'done';
+                if (s === student.semester) className = 'current';
+                return (
+                  <li key={s} className={className} aria-current={s === student.semester ? 'step' : undefined}>
+                    <span className="dot">{s}</span>
+                    <span>{s === student.semester ? 'Now' : `Sem ${s}`}</span>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
+
+          <dl className="info-grid">
+            <div>
+              <dt><Mail size={15} /> Email</dt>
+              <dd><a href={`mailto:${student.email}`}>{student.email}</a></dd>
+            </div>
+            <div>
+              <dt><Phone size={15} /> Phone</dt>
+              <dd>{student.phone || 'Not added'}</dd>
+            </div>
+            <div>
+              <dt><User size={15} /> Gender</dt>
+              <dd>{student.gender || 'Not added'}</dd>
+            </div>
+            <div>
+              <dt><MapPin size={15} /> City</dt>
+              <dd>{student.city || 'Not added'}</dd>
+            </div>
+            <div>
+              <dt><CalendarPlus size={15} /> Added on</dt>
+              <dd>{formatDate(student.createdAt)}</dd>
+            </div>
+            <div>
+              <dt><Clock size={15} /> Last updated</dt>
+              <dd>{formatDate(student.updatedAt)}</dd>
+            </div>
+          </dl>
         </div>
       )}
 
