@@ -4,7 +4,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "seed": "node seed.js"
+    "seed": "node seed.js",
+    "create-admin": "node createAdmin.js"
   },
   "keywords": [],
   "author": "",
