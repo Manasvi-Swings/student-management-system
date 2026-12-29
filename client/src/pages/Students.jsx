@@ -5,6 +5,16 @@ import Pagination from '../components/Pagination';
 
 const PAGE_SIZE = 10;
 
+// value is "field-order", it is split before sending to the api
+const sortOptions = [
+  { value: 'createdAt-desc', label: 'Newest first' },
+  { value: 'createdAt-asc', label: 'Oldest first' },
+  { value: 'name-asc', label: 'Name (A-Z)' },
+  { value: 'name-desc', label: 'Name (Z-A)' },
+  { value: 'rollNo-asc', label: 'Roll No' },
+  { value: 'semester-asc', label: 'Semester' }
+];
+
 function Students() {
   const [students, setStudents] = useState([]);
   const [total, setTotal] = useState(0);
@@ -17,6 +27,7 @@ function Students() {
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [course, setCourse] = useState('');
   const [semester, setSemester] = useState('');
+  const [sort, setSort] = useState('createdAt-desc');
   const [courses, setCourses] = useState([]);
 
   // course list for the filter dropdown
@@ -43,7 +54,8 @@ function Students() {
     setLoading(true);
     setError('');
 
-    const params = { search: debouncedSearch, course, semester, page, limit: PAGE_SIZE };
+    const [sortBy, order] = sort.split('-');
+    const params = { search: debouncedSearch, course, semester, sortBy, order, page, limit: PAGE_SIZE };
 
     api.get('/students', { params })
       .then(res => {
@@ -63,7 +75,7 @@ function Students() {
     return () => {
       ignore = true;
     };
-  }, [debouncedSearch, course, semester, page]);
+  }, [debouncedSearch, course, semester, sort, page]);
 
   const clearFilters = () => {
     setSearch('');
@@ -111,6 +123,18 @@ function Students() {
           <option value="">All semesters</option>
           {[1, 2, 3, 4, 5, 6, 7, 8].map(s => (
             <option key={s} value={s}>Semester {s}</option>
+          ))}
+        </select>
+
+        <select
+          value={sort}
+          onChange={e => {
+            setSort(e.target.value);
+            setPage(1);
+          }}
+        >
+          {sortOptions.map(option => (
+            <option key={option.value} value={option.value}>{option.label}</option>
           ))}
         </select>
 
