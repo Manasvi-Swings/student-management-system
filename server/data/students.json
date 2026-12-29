@@ -1,0 +1,14 @@
+[
+  { "name": "Aman Verma", "rollNo": "CS101", "email": "aman.verma@example.com", "phone": "9876543210", "course": "B.Tech CSE", "semester": 3, "gender": "Male", "city": "Delhi" },
+  { "name": "Priya Sharma", "rollNo": "IT204", "email": "priya.sharma@example.com", "phone": "9812345670", "course": "B.Tech IT", "semester": 5, "gender": "Female", "city": "Jaipur" },
+  { "name": "Rohit Singh", "rollNo": "ME310", "email": "rohit.singh@example.com", "phone": "9898989898", "course": "B.Tech ME", "semester": 7, "gender": "Male", "city": "Pune" },
+  { "name": "Sneha Gupta", "rollNo": "EC115", "email": "sneha.gupta@example.com", "phone": "9123456780", "course": "B.Tech ECE", "semester": 2, "gender": "Female", "city": "Lucknow" },
+  { "name": "Karan Mehta", "rollNo": "CS122", "email": "karan.mehta@example.com", "phone": "9001122334", "course": "B.Tech CSE", "semester": 3, "gender": "Male", "city": "Indore" },
+  { "name": "Ananya Iyer", "rollNo": "BCA07", "email": "ananya.iyer@example.com", "phone": "9445566778", "course": "BCA", "semester": 1, "gender": "Female", "city": "Chennai" },
+  { "name": "Vikas Yadav", "rollNo": "IT219", "email": "vikas.yadav@example.com", "phone": "9765432109", "course": "B.Tech IT", "semester": 5, "gender": "Male", "city": "Kanpur" },
+  { "name": "Neha Joshi", "rollNo": "CS145", "email": "neha.joshi@example.com", "phone": "9334455667", "course": "B.Tech CSE", "semester": 5, "gender": "Female", "city": "Dehradun" },
+  { "name": "Arjun Nair", "rollNo": "EC128", "email": "arjun.nair@example.com", "phone": "9556677889", "course": "B.Tech ECE", "semester": 4, "gender": "Male", "city": "Kochi" },
+  { "name": "Pooja Patel", "rollNo": "BCA15", "email": "pooja.patel@example.com", "phone": "9667788990", "course": "BCA", "semester": 3, "gender": "Female", "city": "Ahmedabad" },
+  { "name": "Rahul Das", "rollNo": "ME305", "email": "rahul.das@example.com", "phone": "9778899001", "course": "B.Tech ME", "semester": 6, "gender": "Male", "city": "Kolkata" },
+  { "name": "Simran Kaur", "rollNo": "CS160", "email": "simran.kaur@example.com", "phone": "9889900112", "course": "B.Tech CSE", "semester": 7, "gender": "Female", "city": "Amritsar" }
+]
