@@ -1,15 +1,20 @@
 import { Link } from 'react-router-dom';
+import { Home } from 'lucide-react';
 import useTitle from '../hooks/useTitle';
 
 function NotFound() {
   useTitle('Page Not Found');
+
   return (
-    <div className="card not-found">
-      <h2>404</h2>
-      <p>The page you are looking for does not exist.</p>
-      <Link to="/" className="btn btn-primary">
-        Go to Dashboard
-      </Link>
+    <div className="not-found-page">
+      <div className="not-found">
+        <span className="not-found-code">404</span>
+        <h2>Page not found</h2>
+        <p>The address may be wrong, or the page was removed.</p>
+        <Link to="/" className="btn btn-primary">
+          <Home size={18} /> Go to dashboard
+        </Link>
+      </div>
     </div>
   );
 }
