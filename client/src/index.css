@@ -65,6 +65,12 @@ h2 {
   margin-top: 0;
 }
 
+.loading {
+  text-align: center;
+  color: #6b7280;
+  padding: 30px 0;
+}
+
 .error {
   background: #fee2e2;
   color: #b91c1c;
