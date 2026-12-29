@@ -67,7 +67,9 @@ student-management-system/
                           Toast, EmptyState, Avatar, CourseChip, SemesterTrack, ProtectedRoute
       context/            AuthContext (login state)
       hooks/              useTitle
-      pages/              Login, Dashboard, Students, AddStudent, EditStudent, StudentDetails, NotFound
+      pages/              Landing, Login, Dashboard, Students, AddStudent, EditStudent,
+                          StudentDetails, NotFound
+      assets/             photos and screenshots used on the home page
       utils/              colour for each course
   server/                 Express backend
     config/               database connection
@@ -134,7 +136,7 @@ npm install
 npm run dev
 ```
 
-The app runs on http://localhost:5173. Login with the admin email and password from the `.env` file.
+The app runs on http://localhost:5173. The home page has a **Log in** button; use the admin email and password from the `.env` file. After login the dashboard opens at `/dashboard`.
 
 If the backend runs on a different url, create `client/.env`:
 
