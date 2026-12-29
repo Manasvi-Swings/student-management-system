@@ -68,6 +68,8 @@ h3 {
 .app-shell {
   display: flex;
   min-height: 100vh;
+  /* keeps the green sidebar colour down the whole page */
+  background: linear-gradient(to right, var(--board) 248px, transparent 248px);
 }
 
 .main {
@@ -494,6 +496,35 @@ select:focus {
   background: #f9fbf9;
 }
 
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.student-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-cell small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .name-link {
   color: var(--ink);
   text-decoration: none;
@@ -726,6 +757,7 @@ select.invalid {
 @media (max-width: 900px) {
   .app-shell {
     display: block;
+    background: none;
   }
 
   .mobile-bar {

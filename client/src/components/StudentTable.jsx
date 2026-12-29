@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import Avatar from './Avatar';
+import CourseChip from './CourseChip';
 
 function StudentTable({ students, onDelete }) {
   if (students.length === 0) {
@@ -10,11 +12,10 @@ function StudentTable({ students, onDelete }) {
       <table className="table">
         <thead>
           <tr>
+            <th>Student</th>
             <th>Roll No</th>
-            <th>Name</th>
             <th>Course</th>
             <th>Semester</th>
-            <th>Email</th>
             <th>Phone</th>
             <th>Actions</th>
           </tr>
@@ -22,15 +23,22 @@ function StudentTable({ students, onDelete }) {
         <tbody>
           {students.map(student => (
             <tr key={student._id}>
+              <td>
+                <div className="student-cell">
+                  <Avatar name={student.name} course={student.course} />
+                  <div>
+                    <Link to={`/students/${student._id}`} className="name-link">
+                      {student.name}
+                    </Link>
+                    <small>{student.email}</small>
+                  </div>
+                </div>
+              </td>
               <td>{student.rollNo}</td>
               <td>
-                <Link to={`/students/${student._id}`} className="name-link">
-                  {student.name}
-                </Link>
+                <CourseChip course={student.course} />
               </td>
-              <td>{student.course}</td>
               <td>{student.semester}</td>
-              <td>{student.email}</td>
               <td>{student.phone || '-'}</td>
               <td className="actions">
                 <Link to={`/students/${student._id}/edit`} className="btn btn-small btn-light">
