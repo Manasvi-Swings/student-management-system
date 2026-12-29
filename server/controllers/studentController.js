@@ -58,6 +58,16 @@ const getStudents = async (req, res) => {
   }
 };
 
+// GET /api/students/courses - list of all courses (used in the filter dropdown)
+const getCourses = async (req, res) => {
+  try {
+    const courses = await Student.distinct('course');
+    res.json(courses.sort());
+  } catch (err) {
+    sendError(res, err);
+  }
+};
+
 // GET /api/students/:id
 const getStudentById = async (req, res) => {
   try {
@@ -106,6 +116,7 @@ const deleteStudent = async (req, res) => {
 
 module.exports = {
   getStudents,
+  getCourses,
   getStudentById,
   addStudent,
   updateStudent,
