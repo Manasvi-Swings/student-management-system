@@ -23,7 +23,11 @@ function StudentTable({ students, onDelete }) {
           {students.map(student => (
             <tr key={student._id}>
               <td>{student.rollNo}</td>
-              <td>{student.name}</td>
+              <td>
+                <Link to={`/students/${student._id}`} className="name-link">
+                  {student.name}
+                </Link>
+              </td>
               <td>{student.course}</td>
               <td>{student.semester}</td>
               <td>{student.email}</td>
