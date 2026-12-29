@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Eye, EyeOff, GraduationCap, Lock, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import useTitle from '../hooks/useTitle';
 
@@ -7,6 +8,7 @@ function Login() {
   useTitle('Login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -21,7 +23,7 @@ function Login() {
       await login(email, password);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed, please try again');
+      setError(err.response?.data?.message || 'Could not log in, please try again');
     } finally {
       setLoading(false);
     }
@@ -29,34 +31,69 @@ function Login() {
 
   return (
     <div className="login-page">
-      <form className="card login-card" onSubmit={handleSubmit}>
-        <h2>Admin Login</h2>
-        <p className="muted">Login to manage student records</p>
+      <section className="login-panel">
+        <div className="brand">
+          <span className="brand-icon">
+            <GraduationCap size={22} />
+          </span>
+          <div>
+            <strong>Student Management</strong>
+            <small>Admin panel</small>
+          </div>
+        </div>
 
-        {error && <p className="error">{error}</p>}
+        <div className="login-panel-text">
+          <h1>All your college's student records in one place</h1>
+          <p>Add new students, update their details and find anyone by name, roll number or course.</p>
+        </div>
+      </section>
 
-        <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          value={email}
-          onChange={e => setEmail(e.target.value)}
-          required
-        />
+      <section className="login-side">
+        <form className="login-card" onSubmit={handleSubmit}>
+          <h2>Log in</h2>
+          <p className="muted">Use the admin email and password.</p>
 
-        <label htmlFor="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={e => setPassword(e.target.value)}
-          required
-        />
+          {error && <p className="error" role="alert">{error}</p>}
 
-        <button type="submit" className="btn btn-primary" disabled={loading}>
-          {loading ? 'Logging in...' : 'Login'}
-        </button>
-      </form>
+          <label htmlFor="email">Email</label>
+          <div className="input-icon">
+            <Mail size={18} />
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          <label htmlFor="password">Password</label>
+          <div className="input-icon">
+            <Lock size={18} />
+            <input
+              id="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              required
+            />
+            <button
+              type="button"
+              className="show-password"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+
+          <button type="submit" className="btn btn-primary" disabled={loading}>
+            {loading ? 'Logging in...' : 'Log in'}
+          </button>
+        </form>
+      </section>
     </div>
   );
 }
