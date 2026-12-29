@@ -367,12 +367,22 @@ select:focus {
   padding: 14px;
 }
 
-.filters input {
+.filters .search-box {
   flex: 2;
 }
 
 .filters select {
   flex: 1;
+}
+
+/* hidden on screen but read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* dashboard */
@@ -568,12 +578,37 @@ select:focus {
   text-decoration: underline;
 }
 
-.actions {
-  white-space: nowrap;
+.roll-no {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
-.actions .btn {
-  margin-right: 6px;
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.icon-action {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.icon-action:hover {
+  background: #eaefeb;
+  color: var(--ink);
+}
+
+.icon-action.danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
 }
 
 .btn-small {
@@ -872,7 +907,7 @@ select.invalid {
     flex-wrap: wrap;
   }
 
-  .filters input {
+  .filters .search-box {
     flex: 1 1 100%;
   }
 

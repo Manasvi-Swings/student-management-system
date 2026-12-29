@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Plus, Search, X } from 'lucide-react';
 import api from '../api/axios';
 import StudentTable from '../components/StudentTable';
 import Pagination from '../components/Pagination';
@@ -132,19 +133,24 @@ function Students() {
           Students {total !== null && <span className="count">({total})</span>}
         </h2>
         <Link to="/students/add" className="btn btn-primary">
-          + Add Student
+          <Plus size={18} /> Add student
         </Link>
       </div>
 
       <div className="filters card">
-        <input
-          type="text"
-          placeholder="Search by name, roll no or email"
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-        />
+        <div className="input-icon search-box">
+          <Search size={18} />
+          <input
+            type="search"
+            placeholder="Search by name, roll no or email"
+            aria-label="Search students"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
+        </div>
 
         <select
+          aria-label="Filter by course"
           value={course}
           onChange={e => {
             setCourse(e.target.value);
@@ -158,6 +164,7 @@ function Students() {
         </select>
 
         <select
+          aria-label="Filter by semester"
           value={semester}
           onChange={e => {
             setSemester(e.target.value);
@@ -171,6 +178,7 @@ function Students() {
         </select>
 
         <select
+          aria-label="Sort students"
           value={sort}
           onChange={e => {
             setSort(e.target.value);
@@ -184,7 +192,7 @@ function Students() {
 
         {(search || course || semester) && (
           <button className="btn btn-light" onClick={clearFilters}>
-            Clear
+            <X size={16} /> Clear
           </button>
         )}
       </div>

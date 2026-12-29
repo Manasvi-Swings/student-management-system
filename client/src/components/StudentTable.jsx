@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Eye, Pencil, Trash2 } from 'lucide-react';
 import Avatar from './Avatar';
 import CourseChip from './CourseChip';
 import SemesterTrack from './SemesterTrack';
@@ -18,7 +19,9 @@ function StudentTable({ students, onDelete }) {
             <th>Course</th>
             <th>Semester</th>
             <th>Phone</th>
-            <th>Actions</th>
+            <th>
+              <span className="sr-only">Actions</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -35,7 +38,7 @@ function StudentTable({ students, onDelete }) {
                   </div>
                 </div>
               </td>
-              <td>{student.rollNo}</td>
+              <td className="roll-no">{student.rollNo}</td>
               <td>
                 <CourseChip course={student.course} />
               </td>
@@ -46,13 +49,33 @@ function StudentTable({ students, onDelete }) {
                 </div>
               </td>
               <td>{student.phone || '-'}</td>
-              <td className="actions">
-                <Link to={`/students/${student._id}/edit`} className="btn btn-small btn-light">
-                  Edit
-                </Link>
-                <button className="btn btn-small btn-danger" onClick={() => onDelete(student)}>
-                  Delete
-                </button>
+              <td>
+                <div className="row-actions">
+                  <Link
+                    to={`/students/${student._id}`}
+                    className="icon-action"
+                    title="View"
+                    aria-label={`View ${student.name}`}
+                  >
+                    <Eye size={17} />
+                  </Link>
+                  <Link
+                    to={`/students/${student._id}/edit`}
+                    className="icon-action"
+                    title="Edit"
+                    aria-label={`Edit ${student.name}`}
+                  >
+                    <Pencil size={17} />
+                  </Link>
+                  <button
+                    className="icon-action danger"
+                    title="Delete"
+                    aria-label={`Delete ${student.name}`}
+                    onClick={() => onDelete(student)}
+                  >
+                    <Trash2 size={17} />
+                  </button>
+                </div>
               </td>
             </tr>
           ))}
