@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
-import Navbar from './components/Navbar';
+import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
@@ -15,21 +15,23 @@ function App() {
 
   return (
     <BrowserRouter>
-      <Navbar />
-      <main className="container">
-        <Routes>
-          <Route
-            path="/login"
-            element={!loading && admin ? <Navigate to="/" replace /> : <Login />}
-          />
-          <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-          <Route path="/students" element={<ProtectedRoute><Students /></ProtectedRoute>} />
-          <Route path="/students/add" element={<ProtectedRoute><AddStudent /></ProtectedRoute>} />
-          <Route path="/students/:id" element={<ProtectedRoute><StudentDetails /></ProtectedRoute>} />
-          <Route path="/students/:id/edit" element={<ProtectedRoute><EditStudent /></ProtectedRoute>} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
+      <Routes>
+        <Route
+          path="/login"
+          element={!loading && admin ? <Navigate to="/" replace /> : <Login />}
+        />
+
+        {/* pages with the sidebar, only for a logged in admin */}
+        <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/students" element={<Students />} />
+          <Route path="/students/add" element={<AddStudent />} />
+          <Route path="/students/:id" element={<StudentDetails />} />
+          <Route path="/students/:id/edit" element={<EditStudent />} />
+        </Route>
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </BrowserRouter>
   );
 }
