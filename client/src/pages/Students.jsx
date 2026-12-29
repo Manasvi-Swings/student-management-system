@@ -10,6 +10,16 @@ function Students() {
 
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [course, setCourse] = useState('');
+  const [semester, setSemester] = useState('');
+  const [courses, setCourses] = useState([]);
+
+  // course list for the filter dropdown
+  useEffect(() => {
+    api.get('/students/courses')
+      .then(res => setCourses(res.data))
+      .catch(() => setCourses([]));
+  }, []);
 
   // wait until the user stops typing before searching
   useEffect(() => {
@@ -22,7 +32,7 @@ function Students() {
     setLoading(true);
     setError('');
 
-    api.get('/students', { params: { search: debouncedSearch } })
+    api.get('/students', { params: { search: debouncedSearch, course, semester } })
       .then(res => {
         if (ignore) return;
         setStudents(res.data.students);
@@ -35,11 +45,17 @@ function Students() {
         if (!ignore) setLoading(false);
       });
 
-    // ignore old responses if the search changes again
+    // ignore old responses if the filters change again
     return () => {
       ignore = true;
     };
-  }, [debouncedSearch]);
+  }, [debouncedSearch, course, semester]);
+
+  const clearFilters = () => {
+    setSearch('');
+    setCourse('');
+    setSemester('');
+  };
 
   return (
     <div>
@@ -56,6 +72,26 @@ function Students() {
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
+
+        <select value={course} onChange={e => setCourse(e.target.value)}>
+          <option value="">All courses</option>
+          {courses.map(c => (
+            <option key={c} value={c}>{c}</option>
+          ))}
+        </select>
+
+        <select value={semester} onChange={e => setSemester(e.target.value)}>
+          <option value="">All semesters</option>
+          {[1, 2, 3, 4, 5, 6, 7, 8].map(s => (
+            <option key={s} value={s}>Semester {s}</option>
+          ))}
+        </select>
+
+        {(search || course || semester) && (
+          <button className="btn btn-light" onClick={clearFilters}>
+            Clear
+          </button>
+        )}
       </div>
 
       {error && <p className="error">{error}</p>}

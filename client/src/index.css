@@ -171,6 +171,23 @@ select:focus {
   padding: 12px;
 }
 
+.filters input {
+  flex: 2;
+}
+
+.filters select {
+  flex: 1;
+}
+
+.btn-light {
+  background: #e5e7eb;
+  color: #222;
+}
+
+.btn-light:hover {
+  background: #d1d5db;
+}
+
 /* table */
 .table-wrapper {
   background: white;
