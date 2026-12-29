@@ -218,6 +218,16 @@ select:focus {
   background: #f8fafc;
 }
 
+/* pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
 /* login */
 .login-page {
   display: flex;

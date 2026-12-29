@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
 import api from '../api/axios';
 import StudentTable from '../components/StudentTable';
+import Pagination from '../components/Pagination';
+
+const PAGE_SIZE = 10;
 
 function Students() {
   const [students, setStudents] = useState([]);
   const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -23,20 +28,29 @@ function Students() {
 
   // wait until the user stops typing before searching
   useEffect(() => {
-    const timer = setTimeout(() => setDebouncedSearch(search.trim()), 400);
+    const timer = setTimeout(() => {
+      const value = search.trim();
+      if (value !== debouncedSearch) {
+        setDebouncedSearch(value);
+        setPage(1);
+      }
+    }, 400);
     return () => clearTimeout(timer);
-  }, [search]);
+  }, [search, debouncedSearch]);
 
   useEffect(() => {
     let ignore = false;
     setLoading(true);
     setError('');
 
-    api.get('/students', { params: { search: debouncedSearch, course, semester } })
+    const params = { search: debouncedSearch, course, semester, page, limit: PAGE_SIZE };
+
+    api.get('/students', { params })
       .then(res => {
         if (ignore) return;
         setStudents(res.data.students);
         setTotal(res.data.total);
+        setTotalPages(res.data.totalPages);
       })
       .catch(err => {
         if (!ignore) setError(err.response?.data?.message || 'Could not load students');
@@ -49,12 +63,13 @@ function Students() {
     return () => {
       ignore = true;
     };
-  }, [debouncedSearch, course, semester]);
+  }, [debouncedSearch, course, semester, page]);
 
   const clearFilters = () => {
     setSearch('');
     setCourse('');
     setSemester('');
+    setPage(1);
   };
 
   return (
@@ -73,14 +88,26 @@ function Students() {
           onChange={e => setSearch(e.target.value)}
         />
 
-        <select value={course} onChange={e => setCourse(e.target.value)}>
+        <select
+          value={course}
+          onChange={e => {
+            setCourse(e.target.value);
+            setPage(1);
+          }}
+        >
           <option value="">All courses</option>
           {courses.map(c => (
             <option key={c} value={c}>{c}</option>
           ))}
         </select>
 
-        <select value={semester} onChange={e => setSemester(e.target.value)}>
+        <select
+          value={semester}
+          onChange={e => {
+            setSemester(e.target.value);
+            setPage(1);
+          }}
+        >
           <option value="">All semesters</option>
           {[1, 2, 3, 4, 5, 6, 7, 8].map(s => (
             <option key={s} value={s}>Semester {s}</option>
@@ -99,7 +126,10 @@ function Students() {
       {loading ? (
         <p className="loading">Loading students...</p>
       ) : (
-        <StudentTable students={students} />
+        <>
+          <StudentTable students={students} />
+          <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
+        </>
       )}
     </div>
   );
