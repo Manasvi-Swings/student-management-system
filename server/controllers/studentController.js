@@ -19,10 +19,21 @@ const sendError = (res, err) => {
   res.status(500).json({ message: 'Something went wrong' });
 };
 
-// GET /api/students
+// escape special characters so the search text is used as plain text in regex
+const escapeRegex = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// GET /api/students?search=
 const getStudents = async (req, res) => {
   try {
-    const students = await Student.find().sort({ createdAt: -1 });
+    const { search } = req.query;
+    const filter = {};
+
+    if (search) {
+      const regex = new RegExp(escapeRegex(search.trim()), 'i');
+      filter.$or = [{ name: regex }, { rollNo: regex }, { email: regex }];
+    }
+
+    const students = await Student.find(filter).sort({ createdAt: -1 });
     res.json(students);
   } catch (err) {
     sendError(res, err);
