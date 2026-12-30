@@ -1,8 +1,8 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
-import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
 import AddStudent from './pages/AddStudent';
 import EditStudent from './pages/EditStudent';
@@ -11,6 +11,10 @@ import Settings from './pages/Settings';
 import Login from './pages/Login';
 import Landing from './pages/Landing';
 import NotFound from './pages/NotFound';
+
+// the dashboard (with the chart library) is loaded only when it is opened,
+// so the home and login pages load faster
+const Dashboard = lazy(() => import('./pages/Dashboard'));
 
 function App() {
   const { admin, loading } = useAuth();
@@ -26,7 +30,14 @@ function App() {
 
         {/* pages with the sidebar, only for a logged in admin */}
         <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route
+            path="/dashboard"
+            element={
+              <Suspense fallback={<p className="loading">Loading dashboard...</p>}>
+                <Dashboard />
+              </Suspense>
+            }
+          />
           <Route path="/students" element={<Students />} />
           <Route path="/students/add" element={<AddStudent />} />
           <Route path="/students/:id" element={<StudentDetails />} />
