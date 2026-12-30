@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Check, ClipboardCheck, GraduationCap, LayoutDashboard, LogIn, Search, UserRound } from 'lucide-react';
+import { Check, ClipboardCheck, Command, GraduationCap, LayoutDashboard, LogIn, Search, UserRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Avatar from '../components/Avatar';
 import CourseChip from '../components/CourseChip';
@@ -10,22 +10,23 @@ import dashboardShot from '../assets/screens/dashboard.png';
 import studentsShot from '../assets/screens/feature-students.png';
 import formShot from '../assets/screens/feature-form.png';
 import detailsShot from '../assets/screens/feature-details.png';
+import searchShot from '../assets/screens/feature-search.png';
 import campusPhoto from '../assets/campus-students.jpg';
 
 const features = [
   {
     icon: <Search size={20} />,
     title: 'Find any student in seconds',
-    text: 'Search by name, roll number or email, filter by course and semester, and sort the list the way you need.',
+    text: 'Search by name, roll number, email or city. Filter by course, semester and gender, and sort by any column.',
     points: [
-      'Search, filters and sorting work together',
-      'Every course has its own colour',
-      '10 students per page with page numbers'
+      'Table view or card view',
+      'Select many students and delete them together',
+      'Download the list as a CSV file'
     ],
     image: studentsShot,
-    width: 1032,
+    width: 1024,
     height: 760,
-    alt: 'Students list with search box, filters, course chips and semester tracks'
+    alt: 'Students list with search, filters, sortable columns and course chips'
   },
   {
     icon: <ClipboardCheck size={20} />,
@@ -33,27 +34,41 @@ const features = [
     text: 'The form checks every field before saving, so a wrong email, a short name or a repeated roll number never gets in.',
     points: [
       'Clear message under each field',
-      'Pick the semester and gender in one click',
+      'ID card preview that changes as you type',
       'Roll numbers are always unique'
     ],
     image: formShot,
-    width: 1032,
-    height: 739,
-    alt: 'Add student form with student details and course details'
+    width: 1024,
+    height: 820,
+    alt: 'Add student form with a live ID card preview'
   },
   {
     icon: <UserRound size={20} />,
     title: "See each student's progress",
-    text: 'Every student has a profile with contact details and a timeline of all eight semesters.',
+    text: 'Every student has a profile with contact details, a timeline of all eight semesters and an ID card.',
     points: [
       'Current semester marked on the timeline',
-      'Email the student in one click',
+      'Print the student ID card',
       'Edit or delete from the same page'
     ],
     image: detailsShot,
-    width: 1032,
-    height: 530,
-    alt: 'Student profile with semester timeline and contact details'
+    width: 1024,
+    height: 760,
+    alt: 'Student profile with semester timeline, contact details and ID card'
+  },
+  {
+    icon: <Command size={20} />,
+    title: 'Quick search, in light or dark',
+    text: 'Press Ctrl + K on any page to jump to a student or an action. Use light or dark mode, or follow your computer.',
+    points: [
+      'Search students from any page',
+      'Dark mode for late hours',
+      'Works on phones and tablets'
+    ],
+    image: searchShot,
+    width: 1024,
+    height: 620,
+    alt: 'Quick search box in dark mode showing matching students'
   }
 ];
 
@@ -120,7 +135,7 @@ function Landing() {
               </div>
               <img
                 src={dashboardShot}
-                alt="Dashboard with total students, course mix and students in each semester"
+                alt="Dashboard with stat cards, a chart of new admissions and students by course"
                 width="1280"
                 height="800"
               />
