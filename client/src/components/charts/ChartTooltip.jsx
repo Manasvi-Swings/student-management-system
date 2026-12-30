@@ -1,6 +1,6 @@
 // small box shown when the mouse is over a chart
-// recharts passes active and payload; label is the text on the x axis
-function ChartTooltip({ active, payload, title, unit = 'students' }) {
+// recharts passes active and payload, title() makes the heading from the data point
+function ChartTooltip({ active, payload, title, hint, unit = 'students' }) {
   if (!active || !payload || payload.length === 0) return null;
   const item = payload[0];
 
@@ -11,6 +11,7 @@ function ChartTooltip({ active, payload, title, unit = 'students' }) {
         <i style={{ background: item.color }}></i>
         <strong>{item.value}</strong> {item.value === 1 ? unit.replace(/s$/, '') : unit}
       </span>
+      {hint && <span className="tooltip-hint">{hint}</span>}
     </div>
   );
 }

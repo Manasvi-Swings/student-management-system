@@ -250,10 +250,15 @@ function Dashboard() {
           <AdmissionsChart data={months} />
         </ChartCard>
 
-        <ChartCard className="span-4" title="Students by course" subtitle="Biggest course first">
+        <ChartCard className="span-4" title="Students by course" subtitle="Click a course to see its students">
           <RankedBars
             total={stats.total}
-            items={stats.byCourse.map(c => ({ name: c.course, count: c.count, color: getCourseColor(c.course) }))}
+            items={stats.byCourse.map(c => ({
+              name: c.course,
+              count: c.count,
+              color: getCourseColor(c.course),
+              to: `/students?course=${encodeURIComponent(c.course)}`
+            }))}
           />
         </ChartCard>
 
@@ -278,7 +283,14 @@ function Dashboard() {
         </ChartCard>
 
         <ChartCard className="span-4" title="Top cities" subtitle="Where most students come from">
-          <RankedBars total={stats.total} items={stats.byCity.map(c => ({ name: c.city, count: c.count }))} />
+          <RankedBars
+            total={stats.total}
+            items={stats.byCity.map(c => ({
+              name: c.city,
+              count: c.count,
+              to: `/students?q=${encodeURIComponent(c.city)}`
+            }))}
+          />
         </ChartCard>
 
         <ChartCard

@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, Rectangle, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import ChartTooltip from './ChartTooltip';
 
@@ -13,7 +14,10 @@ const renderBar = props => (
 );
 
 // column chart: number of students in each semester
+// clicking a bar opens the students list filtered by that semester
 function SemesterChart({ data }) {
+  const navigate = useNavigate();
+
   return (
     <div className="chart-fill" style={{ minHeight: 210 }}>
       <ResponsiveContainer width="100%" height="100%">
@@ -29,9 +33,16 @@ function SemesterChart({ data }) {
           <YAxis allowDecimals={false} tick={axisTick} tickLine={false} axisLine={false} width={44} />
           <Tooltip
             cursor={{ fill: 'var(--surface-hover)', stroke: 'none' }}
-            content={<ChartTooltip title={d => `Semester ${d.semester} (year ${d.year})`} />}
+            content={<ChartTooltip title={d => `Semester ${d.semester} (year ${d.year})`} hint="Click to see them" />}
           />
-          <Bar dataKey="count" maxBarSize={24} radius={[4, 4, 0, 0]} shape={renderBar} activeBar={renderBar} />
+          <Bar
+            dataKey="count"
+            maxBarSize={24}
+            radius={[4, 4, 0, 0]}
+            shape={renderBar}
+            activeBar={renderBar}
+            onClick={bar => navigate(`/students?semester=${bar.payload.semester}`)}
+          />
         </BarChart>
       </ResponsiveContainer>
     </div>

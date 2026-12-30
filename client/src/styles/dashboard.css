@@ -326,8 +326,17 @@
   font-size: 15px;
 }
 
+.tooltip-hint {
+  display: block;
+  margin-top: 2px;
+  color: var(--primary-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 /* hovered bar gets a little lighter */
 .sem-bar {
+  cursor: pointer;
   transition: filter 0.15s;
 }
 
@@ -375,12 +384,25 @@
   list-style: none;
 }
 
-.rank-list li {
+.rank-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 6px 12px;
+  margin: -5px -8px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  color: inherit;
   font-size: 13.5px;
+  text-decoration: none;
+}
+
+a.rank-row:hover {
+  background: var(--surface-hover);
+}
+
+a.rank-row:hover .rank-name {
+  color: var(--primary-text);
 }
 
 .rank-name {
