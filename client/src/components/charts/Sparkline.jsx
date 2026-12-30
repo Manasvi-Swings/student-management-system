@@ -1,6 +1,6 @@
 import { Area, AreaChart, ResponsiveContainer } from 'recharts';
 
-// tiny line without axes, used inside the total students card
+// tiny line without axes, used next to the total number of students
 function Sparkline({ data, dataKey }) {
   const last = data.length - 1;
 
@@ -10,13 +10,13 @@ function Sparkline({ data, dataKey }) {
         <Area
           type="monotone"
           dataKey={dataKey}
-          stroke="rgba(255, 255, 255, 0.9)"
+          stroke="var(--ink)"
           strokeWidth={2}
-          fill="rgba(255, 255, 255, 0.12)"
+          fill="var(--ink-soft)"
           isAnimationActive={false}
           dot={({ cx, cy, index }) =>
             index === last ? (
-              <circle key="last" cx={cx} cy={cy} r={4} fill="#fff" stroke="var(--hero-2)" strokeWidth={2} />
+              <circle key="last" cx={cx} cy={cy} r={4} fill="var(--ink)" stroke="var(--surface)" strokeWidth={2} />
             ) : (
               <g key={index}></g>
             )

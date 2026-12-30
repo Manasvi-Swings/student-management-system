@@ -1,4 +1,4 @@
-/* dashboard: 12 column grid, stat cards on top and charts below */
+/* dashboard: summary sheet on top, chart sheets below in a 12 column grid */
 .dash-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -13,65 +13,74 @@
   grid-column: span 8;
 }
 
-/* stat cards */
-.kpi {
-  grid-column: span 3;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px 20px;
+/* summary sheet: boxes of one printed form, the 1px gaps draw the lines between them */
+.summary-sheet {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 1fr;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--cover);
+  border-radius: var(--radius-lg);
+  background: var(--rule);
 }
 
-.kpi-top {
+.summary-cell {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 20px 18px;
+  background: var(--surface);
+}
+
+.summary-label {
   color: var(--text-muted);
   font-size: 14px;
   font-weight: 600;
 }
 
-.kpi-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--primary-soft);
-  color: var(--primary-text);
-}
-
-.kpi-value {
-  font-size: 32px;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.kpi-value small {
-  margin-left: 6px;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--text-muted);
-}
-
-.kpi-sub {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: auto 0 0;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.kpi-row {
+.summary-row {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
+}
+
+.summary-value {
+  font-family: var(--font-head);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.summary-value.big {
+  font-size: 52px;
+}
+
+.summary-value small {
+  margin-left: 6px;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.summary-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.summary-spark {
+  flex: 1;
+  min-width: 0;
+  max-width: 170px;
 }
 
 /* tiny bars for the last 6 months */
@@ -79,58 +88,17 @@
   display: flex;
   align-items: flex-end;
   gap: 4px;
-  height: 38px;
+  height: 36px;
 }
 
 .mini-bars span {
   width: 9px;
-  border-radius: 3px 3px 0 0;
+  border-radius: 2px 2px 0 0;
   background: var(--border-strong);
 }
 
 .mini-bars span.current {
-  background: var(--primary);
-}
-
-/* first card: the main number of the page */
-.kpi-hero {
-  border-radius: var(--radius-lg);
-  background: linear-gradient(150deg, var(--hero-1), var(--hero-2));
-  color: #fff;
-  box-shadow: 0 16px 34px -18px var(--hero-2);
-}
-
-.kpi-hero .kpi-top {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.kpi-hero .kpi-icon {
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-}
-
-.kpi-hero-body {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  margin-top: auto;
-}
-
-.kpi-hero .kpi-value {
-  font-size: 50px;
-  line-height: 1;
-}
-
-.kpi-hero .kpi-sub {
-  margin-top: 6px;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.kpi-spark {
-  flex: 1;
-  min-width: 0;
-  max-width: 150px;
-  margin-left: auto;
+  background: var(--ink);
 }
 
 /* up / down change compared with last month */
@@ -138,9 +106,9 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 2px 8px 2px 5px;
-  border-radius: 999px;
-  font-size: 12.5px;
+  padding: 1px 7px 1px 4px;
+  border-radius: 4px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -159,24 +127,40 @@
   color: var(--text-muted);
 }
 
-/* progress style bar: the light track is a lighter shade of the same colour */
+/* ruler from semester 1 to 8: tick marks with the average filled in ink */
+.ruler {
+  position: relative;
+  display: block;
+  height: 14px;
+  border-bottom: 1px solid var(--border-strong);
+  background: repeating-linear-gradient(
+    to right,
+    var(--border-strong) 0 1px,
+    transparent 1px calc(100% / 8)
+  ) bottom / 100% 7px no-repeat;
+}
+
+.ruler span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background: var(--ink);
+}
+
+/* thin bars for the gender split */
 .meter {
   display: block;
-  height: 8px;
+  height: 5px;
   overflow: hidden;
-  border-radius: 999px;
-  background: var(--primary-soft);
+  border-radius: 1px;
+  background: var(--ink-soft);
 }
 
 .meter > span {
   display: block;
   height: 100%;
-  border-radius: inherit;
-  background: var(--primary);
-}
-
-.meter.thin {
-  height: 5px;
+  background: var(--ink);
 }
 
 .split-list {
@@ -185,13 +169,13 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .split-list li {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 4px 10px;
+  gap: 3px 10px;
 }
 
 .split-list .meter {
@@ -203,19 +187,22 @@
   font-weight: 600;
 }
 
-/* chart cards */
+/* chart sheets */
 .chart-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
+/* heading of each sheet, with a ruled line under it */
 .chart-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin: -4px 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .chart-head h3 {
@@ -223,8 +210,8 @@
 }
 
 .chart-head p {
-  margin: 3px 0 0;
-  font-size: 13px;
+  margin: 2px 0 0;
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 
@@ -242,10 +229,9 @@
 .view-toggle {
   display: flex;
   flex-shrink: 0;
-  padding: 3px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface-2);
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
 }
 
 .view-toggle button {
@@ -254,7 +240,7 @@
   width: 28px;
   height: 26px;
   border: none;
-  border-radius: 6px;
+  border-radius: 3px;
   background: none;
   color: var(--text-soft);
   cursor: pointer;
@@ -265,19 +251,18 @@
 }
 
 .view-toggle button[aria-pressed='true'] {
-  background: var(--surface);
+  background: var(--primary-soft);
   color: var(--primary-text);
-  box-shadow: var(--shadow-sm);
 }
 
 .chart-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  margin: -6px 0 10px;
+  margin: -4px 0 10px;
   padding: 0;
   list-style: none;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -290,22 +275,22 @@
 .chart-legend i {
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 .chart-tooltip {
   padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   background: var(--surface);
   box-shadow: var(--shadow-md);
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .tooltip-label {
   display: block;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .tooltip-value {
@@ -323,14 +308,15 @@
 
 .tooltip-value strong {
   color: var(--text);
-  font-size: 15px;
+  font-family: var(--font-head);
+  font-size: 16px;
 }
 
 .tooltip-hint {
   display: block;
   margin-top: 2px;
   color: var(--primary-text);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -353,20 +339,20 @@
 .chart-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
 .chart-table th,
 .chart-table td {
   padding: 7px 10px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--rule);
   text-align: left;
 }
 
 .chart-table th {
   color: var(--text-muted);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -388,17 +374,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 6px 12px;
+  gap: 5px 12px;
   margin: -5px -8px;
   padding: 5px 8px;
   border-radius: var(--radius-sm);
   color: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   text-decoration: none;
 }
 
 a.rank-row:hover {
-  background: var(--surface-hover);
+  background: var(--highlight);
 }
 
 a.rank-row:hover .rank-name {
@@ -417,7 +403,7 @@ a.rank-row:hover .rank-name {
   flex-shrink: 0;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 2px;
 }
 
 .rank-value {
@@ -437,14 +423,14 @@ a.rank-row:hover .rank-name {
 .rank-bar {
   grid-column: 1 / -1;
   display: block;
-  height: 8px;
+  height: 7px;
 }
 
 .rank-bar span {
   display: block;
   height: 100%;
-  border-radius: 0 4px 4px 0;
-  background: var(--primary);
+  border-radius: 0 2px 2px 0;
+  background: var(--ink);
 }
 
 /* recently added students */
@@ -471,7 +457,7 @@ a.rank-row:hover .rank-name {
   align-items: center;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--rule);
 }
 
 .recent-list li:last-child {
@@ -493,12 +479,12 @@ a.rank-row:hover .rank-name {
 
 .recent-name small {
   display: block;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 /* loading boxes */
-.kpi .skeleton.line.big {
+.summary-cell .skeleton.line.big {
   width: 70px;
   height: 30px;
 }
@@ -513,10 +499,10 @@ a.rank-row:hover .rank-name {
   height: 230px;
 }
 
-/* laptops and tablets: two stat cards per row */
+/* laptops and tablets */
 @media (max-width: 1180px) {
-  .kpi {
-    grid-column: span 6;
+  .summary-sheet {
+    grid-template-columns: 1fr 1fr;
   }
 
   .span-8 {
@@ -534,26 +520,27 @@ a.rank-row:hover .rank-name {
     gap: 14px;
   }
 
-  .span-4,
-  .kpi-hero,
-  .kpi-split {
+  .span-4 {
     grid-column: span 12;
   }
 
-  .kpi {
-    padding: 16px;
+  .summary-cell {
+    padding: 14px 16px 16px;
   }
 
-  /* small cards are narrow on phones, so the label gets the full width */
-  .kpi:not(.kpi-hero) .kpi-icon {
-    display: none;
+  .summary-cell.lead {
+    grid-column: 1 / -1;
   }
 
-  .kpi-value {
-    font-size: 28px;
+  .summary-cell:last-child {
+    grid-column: 1 / -1;
   }
 
-  .kpi-hero .kpi-value {
+  .summary-value {
+    font-size: 30px;
+  }
+
+  .summary-value.big {
     font-size: 44px;
   }
 }

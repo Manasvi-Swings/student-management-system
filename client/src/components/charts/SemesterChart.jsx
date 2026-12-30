@@ -22,7 +22,7 @@ function SemesterChart({ data }) {
     <div className="chart-fill" style={{ minHeight: 210 }}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 6, right: 4, bottom: 0, left: -18 }} title="Students in each semester">
-          <CartesianGrid vertical={false} stroke="var(--border)" />
+          <CartesianGrid vertical={false} stroke="var(--rule)" />
           <XAxis
             dataKey="semester"
             tick={axisTick}

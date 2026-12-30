@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDownRight, ArrowUpRight, GraduationCap, Minus, Plus, UserPlus, Users, VenusAndMars } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Minus, Plus, Users } from 'lucide-react';
 import api from '../api/axios';
-import { useAuth } from '../context/AuthContext';
 import Avatar from '../components/Avatar';
 import CourseChip from '../components/CourseChip';
 import EmptyState from '../components/EmptyState';
@@ -12,14 +11,8 @@ import SemesterChart from '../components/charts/SemesterChart';
 import Sparkline from '../components/charts/Sparkline';
 import RankedBars from '../components/charts/RankedBars';
 import { getCourseColor } from '../utils/courseColors';
+import { getSession } from '../utils/session';
 import useTitle from '../hooks/useTitle';
-
-const getGreeting = () => {
-  const hour = new Date().getHours();
-  if (hour < 12) return 'Good morning';
-  if (hour < 17) return 'Good afternoon';
-  return 'Good evening';
-};
 
 // "today", "yesterday", "5 days ago" or the date if it is older
 const timeAgo = date => {
@@ -37,13 +30,15 @@ const genders = ['Female', 'Male', 'Other'];
 function DashboardSkeleton() {
   return (
     <div className="dash-grid" aria-busy="true" aria-label="Loading dashboard">
-      {[1, 2, 3, 4].map(i => (
-        <div className="card kpi" key={i}>
-          <span className="skeleton line short"></span>
-          <span className="skeleton line big"></span>
-          <span className="skeleton line"></span>
-        </div>
-      ))}
+      <div className="summary-sheet">
+        {[1, 2, 3, 4].map(i => (
+          <div className="summary-cell" key={i}>
+            <span className="skeleton line short"></span>
+            <span className="skeleton line big"></span>
+            <span className="skeleton line"></span>
+          </div>
+        ))}
+      </div>
       <div className="card span-8 skeleton-card">
         <span className="skeleton line"></span>
         <span className="skeleton block"></span>
@@ -58,7 +53,6 @@ function DashboardSkeleton() {
 
 function Dashboard() {
   useTitle('Dashboard');
-  const { admin } = useAuth();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -70,18 +64,15 @@ function Dashboard() {
       .finally(() => setLoading(false));
   }, []);
 
-  const today = new Date().toLocaleDateString('en-IN', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  });
+  const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
   const header = (
     <div className="page-header">
       <div>
-        <h2>{getGreeting()}, {admin.name}</h2>
-        <p className="muted page-sub">{today}</p>
+        <h2>Dashboard</h2>
+        <p className="muted page-sub">
+          Session {getSession()}, figures as on {today}
+        </p>
       </div>
       <div className="header-actions">
         <Link to="/students" className="btn btn-light">View students</Link>
@@ -116,7 +107,7 @@ function Dashboard() {
         {header}
         <EmptyState
           icon={<Users size={26} />}
-          title="No students yet"
+          title="The register is empty"
           text="Add your first student to see the numbers and charts here."
           action={
             <Link to="/students/add" className="btn btn-primary">
@@ -143,7 +134,7 @@ function Dashboard() {
   const change = stats.addedThisMonth - lastMonth.count;
   const mostInMonth = Math.max(...months.map(m => m.count), 1);
 
-  // total students at the end of each month, for the small line in the first card
+  // total students at the end of each month, for the small line in the first box
   let runningTotal = stats.total - months.reduce((sum, m) => sum + m.count, 0);
   const growth = months.map(m => {
     runningTotal += m.count;
@@ -158,84 +149,76 @@ function Dashboard() {
       {header}
 
       <div className="dash-grid">
-        <section className="kpi kpi-hero">
-          <div className="kpi-top">
-            <span className="kpi-icon"><Users size={18} /></span>
-            Total students
-          </div>
-          <div className="kpi-hero-body">
-            <div>
-              <div className="kpi-value">{stats.total}</div>
-              <p className="kpi-sub">in {stats.byCourse.length} courses</p>
+        {/* the main numbers in one sheet, divided like the boxes of a printed form */}
+        <section className="summary-sheet" aria-label="Summary">
+          <div className="summary-cell lead">
+            <span className="summary-label">Total students</span>
+            <div className="summary-row">
+              <strong className="summary-value big">{stats.total}</strong>
+              <div className="summary-spark" aria-hidden="true">
+                <Sparkline data={growth} dataKey="total" />
+              </div>
             </div>
-            <div className="kpi-spark" aria-hidden="true">
-              <Sparkline data={growth} dataKey="total" />
-            </div>
+            <span className="summary-note">in {stats.byCourse.length} courses</span>
           </div>
-        </section>
 
-        <section className="card kpi">
-          <div className="kpi-top">
-            <span className="kpi-icon"><UserPlus size={18} /></span>
-            New this month
-          </div>
-          <div className="kpi-row">
-            <div className="kpi-value">{stats.addedThisMonth}</div>
-            {/* last 6 months, this month in the main colour */}
-            <div className="mini-bars" aria-hidden="true">
-              {months.map((m, i) => (
-                <span
-                  key={m.month}
-                  className={i === months.length - 1 ? 'current' : ''}
-                  style={{ height: `${Math.max((m.count / mostInMonth) * 100, 6)}%` }}
-                ></span>
-              ))}
+          <div className="summary-cell">
+            <span className="summary-label">New this month</span>
+            <div className="summary-row">
+              <strong className="summary-value">{stats.addedThisMonth}</strong>
+              {/* last 6 months, this month in ink */}
+              <div className="mini-bars" aria-hidden="true">
+                {months.map((m, i) => (
+                  <span
+                    key={m.month}
+                    className={i === months.length - 1 ? 'current' : ''}
+                    style={{ height: `${Math.max((m.count / mostInMonth) * 100, 6)}%` }}
+                  ></span>
+                ))}
+              </div>
             </div>
-          </div>
-          <p className="kpi-sub">
-            <span className={`delta ${change > 0 ? 'up' : change < 0 ? 'down' : 'flat'}`}>
-              {change > 0 && <ArrowUpRight size={14} />}
-              {change < 0 && <ArrowDownRight size={14} />}
-              {change === 0 && <Minus size={14} />}
-              {change > 0 ? `+${change}` : change < 0 ? `−${-change}` : '0'}
+            <span className="summary-note">
+              <span className={`delta ${change > 0 ? 'up' : change < 0 ? 'down' : 'flat'}`}>
+                {change > 0 && <ArrowUpRight size={14} />}
+                {change < 0 && <ArrowDownRight size={14} />}
+                {change === 0 && <Minus size={14} />}
+                {change > 0 ? `+${change}` : change < 0 ? `−${-change}` : '0'}
+              </span>
+              vs {lastMonth.month}
             </span>
-            vs {lastMonth.month}
-          </p>
-        </section>
+          </div>
 
-        <section className="card kpi">
-          <div className="kpi-top">
-            <span className="kpi-icon"><GraduationCap size={18} /></span>
-            Average semester
+          <div className="summary-cell">
+            <span className="summary-label">Average semester</span>
+            <div className="summary-row">
+              <strong className="summary-value">
+                {stats.avgSemester.toFixed(1)}
+                <small>of 8</small>
+              </strong>
+            </div>
+            {/* a small ruler from semester 1 to 8 */}
+            <span className="ruler" aria-hidden="true">
+              <span style={{ width: `${(stats.avgSemester / 8) * 100}%` }}></span>
+            </span>
+            <span className="summary-note">Most students in Sem {busiest.join(' and ')}</span>
           </div>
-          <div className="kpi-value">
-            {stats.avgSemester.toFixed(1)}
-            <small>of 8</small>
-          </div>
-          <span className="meter" aria-hidden="true">
-            <span style={{ width: `${(stats.avgSemester / 8) * 100}%` }}></span>
-          </span>
-          <p className="kpi-sub">Most students in Sem {busiest.join(' and ')}</p>
-        </section>
 
-        <section className="card kpi kpi-split">
-          <div className="kpi-top">
-            <span className="kpi-icon"><VenusAndMars size={18} /></span>
-            Gender split
+          <div className="summary-cell">
+            <span className="summary-label">Gender split</span>
+            <ul className="split-list">
+              {genders.map(gender => (
+                <li key={gender}>
+                  <span>{gender}</span>
+                  <span>
+                    <b>{genderCount(gender)}</b> <small>{percent(genderCount(gender))}%</small>
+                  </span>
+                  <span className="meter" aria-hidden="true">
+                    <span style={{ width: `${percent(genderCount(gender))}%` }}></span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="split-list">
-            {genders.map(gender => (
-              <li key={gender}>
-                <span>{gender}</span>
-                <span>
-                  <b>{genderCount(gender)}</b> <small>{percent(genderCount(gender))}%</small>
-                </span>
-                <span className="meter thin" aria-hidden="true">
-                  <span style={{ width: `${percent(genderCount(gender))}%` }}></span>
-                </span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         <ChartCard

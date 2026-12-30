@@ -10,7 +10,7 @@ function AdmissionsChart({ data }) {
   // only the latest month gets a dot
   const renderDot = ({ cx, cy, index }) =>
     index === last ? (
-      <circle key="last" cx={cx} cy={cy} r={4.5} fill="var(--primary)" stroke="var(--surface)" strokeWidth={2} />
+      <circle key="last" cx={cx} cy={cy} r={4.5} fill="var(--ink)" stroke="var(--surface)" strokeWidth={2} />
     ) : (
       <g key={index}></g>
     );
@@ -21,11 +21,11 @@ function AdmissionsChart({ data }) {
         <AreaChart data={data} margin={{ top: 10, right: 12, bottom: 0, left: -18 }} title="Students added per month">
           <defs>
             <linearGradient id="admissions-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.18} />
-              <stop offset="100%" stopColor="var(--primary)" stopOpacity={0.01} />
+              <stop offset="0%" stopColor="var(--ink)" stopOpacity={0.18} />
+              <stop offset="100%" stopColor="var(--ink)" stopOpacity={0.01} />
             </linearGradient>
           </defs>
-          <CartesianGrid vertical={false} stroke="var(--border)" />
+          <CartesianGrid vertical={false} stroke="var(--rule)" />
           <XAxis
             dataKey="month"
             tick={axisTick}
@@ -41,11 +41,11 @@ function AdmissionsChart({ data }) {
           <Area
             type="monotone"
             dataKey="count"
-            stroke="var(--primary)"
+            stroke="var(--ink)"
             strokeWidth={2}
             fill="url(#admissions-fill)"
             dot={renderDot}
-            activeDot={{ r: 5, fill: 'var(--primary)', stroke: 'var(--surface)', strokeWidth: 2 }}
+            activeDot={{ r: 5, fill: 'var(--ink)', stroke: 'var(--surface)', strokeWidth: 2 }}
           />
         </AreaChart>
       </ResponsiveContainer>
