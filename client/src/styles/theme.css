@@ -1,0 +1,79 @@
+/* colours, fonts and sizes used everywhere - dark mode only changes these values */
+:root {
+  --bg: #f4f5fb;
+  --surface: #ffffff;
+  --surface-2: #f8f9fd;
+  --surface-hover: #f1f2fa;
+  --border: #e4e6f0;
+  --border-strong: #d3d7e6;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-soft: #94a3b8;
+
+  --primary: #6d5dfc;
+  --primary-hover: #5b4af0;
+  --primary-soft: #eeebff;
+  --primary-text: #5141e0;
+
+  --sidebar-bg: #1e1b4b;
+  --sidebar-bg-2: #2b2770;
+  --sidebar-text: #cfccf6;
+  --sidebar-muted: #8e8acb;
+
+  --success: #10b981;
+  --success-soft: #e7f8f1;
+  --success-text: #047857;
+  --danger: #ef4444;
+  --danger-soft: #fdecec;
+  --danger-text: #c53030;
+  --warning: #f59e0b;
+  --warning-soft: #fff4e0;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
+  --shadow-lg: 0 30px 70px -20px rgba(15, 23, 42, 0.35);
+  --focus-ring: 0 0 0 3px rgba(109, 93, 252, 0.3);
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  --font: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  --sidebar-width: 256px;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0b1020;
+  --surface: #121a2f;
+  --surface-2: #161f37;
+  --surface-hover: #1b2541;
+  --border: #243050;
+  --border-strong: #31406a;
+  --text: #e7eaf6;
+  --text-muted: #9aa5c2;
+  --text-soft: #67739a;
+
+  --primary: #7c6dff;
+  --primary-hover: #9082ff;
+  --primary-soft: rgba(124, 109, 255, 0.16);
+  --primary-text: #ada3ff;
+
+  --sidebar-bg: #0e1329;
+  --sidebar-bg-2: #1b2245;
+  --sidebar-text: #c6cbea;
+  --sidebar-muted: #7983ad;
+
+  --success-soft: rgba(16, 185, 129, 0.15);
+  --success-text: #34d399;
+  --danger-soft: rgba(239, 68, 68, 0.15);
+  --danger-text: #f87171;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 30px 70px -20px rgba(0, 0, 0, 0.75);
+  --focus-ring: 0 0 0 3px rgba(124, 109, 255, 0.4);
+  color-scheme: dark;
+}

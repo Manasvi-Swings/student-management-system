@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import Avatar from '../components/Avatar';
 import CourseChip from '../components/CourseChip';
 import SemesterTrack from '../components/SemesterTrack';
+import ThemeToggle from '../components/ThemeToggle';
 import useTitle from '../hooks/useTitle';
 import dashboardShot from '../assets/screens/dashboard.png';
 import studentsShot from '../assets/screens/feature-students.png';
@@ -83,6 +84,7 @@ function Landing() {
           </Link>
           <nav className="landing-links">
             <a href="#features">Features</a>
+            <ThemeToggle />
             {admin ? (
               <Link to="/dashboard" className="btn btn-primary">Open dashboard</Link>
             ) : (

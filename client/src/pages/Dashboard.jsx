@@ -84,14 +84,14 @@ function Dashboard() {
                 {stats.byCourse.map(c => (
                   <span
                     key={c.course}
-                    style={{ flexGrow: c.count, background: getCourseColor(c.course).bar }}
+                    style={{ flexGrow: c.count, background: getCourseColor(c.course) }}
                   ></span>
                 ))}
               </div>
               <ul className="course-legend">
                 {stats.byCourse.map(c => (
                   <li key={c.course}>
-                    <span className="legend-dot" style={{ background: getCourseColor(c.course).bar }}></span>
+                    <span className="legend-dot" style={{ background: getCourseColor(c.course) }}></span>
                     {c.course}
                     <b>{c.count}</b>
                     <span className="legend-percent">{Math.round((c.count / stats.total) * 100)}%</span>

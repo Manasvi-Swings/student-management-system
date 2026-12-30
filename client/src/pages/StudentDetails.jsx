@@ -52,7 +52,7 @@ function StudentDetails() {
       {error && <p className="error" role="alert">{error}</p>}
 
       {student && (
-        <div className="card profile-card" style={{ borderTopColor: getCourseColor(student.course).bar }}>
+        <div className="card profile-card" style={{ '--c': getCourseColor(student.course) }}>
           <div className="profile-top">
             <Avatar name={student.name} course={student.course} size={72} />
             <div className="profile-name">

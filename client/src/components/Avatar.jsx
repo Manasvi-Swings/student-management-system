@@ -8,18 +8,16 @@ function Avatar({ name, course, size = 36 }) {
     .slice(0, 2)
     .map(word => word[0].toUpperCase())
     .join('');
-  const color = getCourseColor(course);
 
   return (
     <span
       className="avatar"
       aria-hidden="true"
       style={{
+        '--c': getCourseColor(course),
         width: size,
         height: size,
-        fontSize: Math.round(size * 0.38),
-        color: color.text,
-        background: color.bg
+        fontSize: Math.round(size * 0.38)
       }}
     >
       {initials}

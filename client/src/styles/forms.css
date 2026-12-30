@@ -1,0 +1,140 @@
+/* add / edit student form */
+.form-page {
+  max-width: 940px;
+}
+
+.student-form {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* each section: title on the left, fields on the right */
+.form-section {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  padding: 10px 24px 26px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-section-head h3 {
+  margin: 18px 0 6px;
+}
+
+.form-section-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.field-error {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: var(--danger-text);
+}
+
+input.invalid,
+select.invalid {
+  border-color: var(--danger);
+}
+
+.help-text {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+}
+
+/* browsers ignore the top margin of a legend, so the space is put on the fieldset */
+fieldset {
+  min-width: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  border: none;
+}
+
+legend {
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* radio buttons shown as a row of buttons */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seg {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 40px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.seg input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.seg:hover {
+  background: var(--surface-hover);
+}
+
+.seg:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.seg.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.segmented.invalid .seg {
+  border-color: var(--danger);
+}
+
+@media (max-width: 768px) {
+  .form-grid,
+  .form-section {
+    grid-template-columns: 1fr;
+  }
+
+  .form-section {
+    gap: 0;
+  }
+}

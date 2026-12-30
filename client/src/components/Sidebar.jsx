@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { GraduationCap, LayoutDashboard, LogOut, Menu, UserPlus, Users, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from './ThemeToggle';
 
 function Sidebar() {
   const { admin, logout } = useAuth();
@@ -71,9 +72,12 @@ function Sidebar() {
               <small>{admin.email}</small>
             </div>
           </div>
-          <button className="logout-btn" onClick={handleLogout}>
-            <LogOut size={18} /> Logout
-          </button>
+          <div className="side-footer-actions">
+            <button className="logout-btn" onClick={handleLogout}>
+              <LogOut size={18} /> Logout
+            </button>
+            <ThemeToggle />
+          </div>
         </div>
       </aside>
 
