@@ -11,8 +11,7 @@
   top: 0;
   z-index: 10;
   border-bottom: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--surface);
 }
 
 .nav-inner {
@@ -27,8 +26,9 @@
   align-items: center;
   gap: 10px;
   color: var(--text);
-  font-size: 17px;
-  font-weight: 800;
+  font-family: var(--font-head);
+  font-size: 19px;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -65,16 +65,17 @@
 
 .hero-text h1 {
   margin: 0 0 20px;
-  font-size: 58px;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-size: 60px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
 .hero-intro {
   max-width: 520px;
   margin: 0 0 28px;
-  font-size: 18px;
+  font-size: 19px;
   color: var(--text-muted);
 }
 
@@ -90,75 +91,51 @@
   color: var(--text-muted);
 }
 
-/* screenshot sits on an indigo board with a dotted pattern */
+/* the screenshot lies on the maroon cover of a register, with a student id card on top */
 .hero-visual {
   position: relative;
-  padding: 32px 0 40px 32px;
+  padding: 34px 0 56px 34px;
 }
 
 .hero-visual::before {
   content: '';
   position: absolute;
   inset: 0 0 0 72px;
-  border-radius: var(--radius-xl);
-  background-color: #1e1b4b;
-  background-image:
-    radial-gradient(circle at 80% 20%, rgba(124, 109, 255, 0.55), transparent 55%),
-    radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
-  background-size: auto, 18px 18px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 3px),
+    var(--cover);
+  /* gold line near the edge of the cover */
+  outline: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  outline-offset: -12px;
 }
 
-.browser-frame {
+.screen-frame {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 6px;
   background: var(--surface);
   box-shadow: var(--shadow-lg);
 }
 
-.browser-bar {
-  display: flex;
-  gap: 6px;
-  padding: 10px 12px;
-  background: var(--surface-2);
-}
-
-.browser-bar span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--border-strong);
-}
-
-.browser-frame img {
+.screen-frame img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.floating-card {
+.floating-id {
   position: absolute;
   left: 0;
   bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  width: 290px;
+  transform: rotate(-4deg);
+}
+
+.floating-id .id-card {
   box-shadow: var(--shadow-lg);
-}
-
-.floating-card strong {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 15px;
-}
-
-.floating-card .sem-cell {
-  margin-top: 8px;
 }
 
 /* features */
@@ -170,8 +147,8 @@
 
 .section-title {
   margin: 0;
-  font-size: 40px;
-  font-weight: 800;
+  font-size: 42px;
+  font-weight: 700;
 }
 
 .section-intro {
@@ -193,25 +170,26 @@
   order: 2;
 }
 
+/* icon in a small stamped box */
 .feature-icon {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: var(--primary-soft);
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--primary-text);
+  border-radius: 5px;
   color: var(--primary-text);
 }
 
 .feature-text h3 {
   margin: 16px 0 10px;
-  font-size: 26px;
-  font-weight: 800;
+  font-size: 28px;
+  font-weight: 700;
 }
 
 .feature-text p {
   margin: 0 0 18px;
-  font-size: 16px;
+  font-size: 17px;
   color: var(--text-muted);
 }
 
@@ -236,8 +214,8 @@
 
 .feature-image {
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
   background: var(--surface);
   box-shadow: var(--shadow-md);
 }
@@ -248,14 +226,14 @@
   height: auto;
 }
 
-/* photo with an indigo shade on the left so the text is easy to read */
+/* photo with a maroon shade on the left so the text is easy to read */
 .photo-band {
   position: relative;
   display: flex;
   align-items: center;
   min-height: 440px;
   overflow: hidden;
-  background: #1e1b4b;
+  background: #3b141d;
 }
 
 .photo-band img {
@@ -273,9 +251,9 @@
   inset: 0;
   background: linear-gradient(
     to right,
-    rgba(30, 27, 75, 0.96) 0%,
-    rgba(30, 27, 75, 0.85) 40%,
-    rgba(30, 27, 75, 0.2) 100%
+    rgba(59, 20, 29, 0.96) 0%,
+    rgba(59, 20, 29, 0.85) 40%,
+    rgba(59, 20, 29, 0.2) 100%
   );
 }
 
@@ -291,16 +269,16 @@
 .photo-band-content h2 {
   max-width: 520px;
   margin: 0 0 14px;
-  font-size: 40px;
-  font-weight: 800;
+  font-size: 42px;
+  font-weight: 700;
   text-wrap: balance;
 }
 
 .photo-band-content p {
   max-width: 480px;
   margin: 0 0 26px;
-  font-size: 17px;
-  color: #d9d6ff;
+  font-size: 18px;
+  color: #f1e4e6;
 }
 
 .landing-footer {
@@ -346,20 +324,20 @@
   min-height: 100vh;
 }
 
-/* campus photo with an indigo shade, darker at the top and bottom where the text is */
+/* campus photo with a maroon shade, darker at the top and bottom where the text is */
 .login-panel {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 40px 48px;
-  background-color: #1e1b4b;
+  background-color: #3b141d;
   background-image:
     linear-gradient(
       to bottom,
-      rgba(30, 27, 75, 0.9) 0%,
-      rgba(30, 27, 75, 0.35) 28%,
-      rgba(30, 27, 75, 0.35) 52%,
-      rgba(30, 27, 75, 0.96) 100%
+      rgba(59, 20, 29, 0.9) 0%,
+      rgba(59, 20, 29, 0.35) 28%,
+      rgba(59, 20, 29, 0.35) 52%,
+      rgba(59, 20, 29, 0.96) 100%
     ),
     url('../assets/login-campus.jpg');
   background-size: cover;
@@ -367,14 +345,17 @@
   color: #fff;
 }
 
+/* same gold label as the sidebar */
 .login-panel .brand {
-  padding: 0;
-  color: #fff;
+  align-self: flex-start;
+  margin: 0;
+  padding: 14px 20px 12px;
+  background: rgba(59, 20, 29, 0.55);
   text-decoration: none;
 }
 
 .login-panel .brand small {
-  color: #c9c5f5;
+  color: #e3c9ce;
 }
 
 .login-panel-text {
@@ -384,15 +365,15 @@
 
 .login-panel-text h1 {
   margin: 0 0 16px;
-  font-size: 44px;
-  font-weight: 800;
+  font-size: 46px;
+  font-weight: 700;
   text-wrap: balance;
 }
 
 .login-panel-text p {
   margin: 0;
-  font-size: 17px;
-  color: #dcd9ff;
+  font-size: 18px;
+  color: #f1e4e6;
 }
 
 .login-side {
@@ -531,8 +512,8 @@
     left: 40px;
   }
 
-  .floating-card {
-    padding: 10px 14px;
+  .floating-id {
+    width: 230px;
   }
 
   .section-title {
@@ -563,7 +544,7 @@
   }
 
   .photo-band::after {
-    background: rgba(30, 27, 75, 0.82);
+    background: rgba(59, 20, 29, 0.82);
   }
 
   .photo-band-content h2 {

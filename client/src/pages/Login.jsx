@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Eye, EyeOff, GraduationCap, Lock, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { getSession } from '../utils/session';
 import useTitle from '../hooks/useTitle';
 
 function Login() {
@@ -32,14 +33,11 @@ function Login() {
   return (
     <div className="login-page">
       <section className="login-panel">
+        {/* same gold label as on the sidebar */}
         <Link to="/" className="brand">
-          <span className="brand-icon">
-            <GraduationCap size={22} />
-          </span>
-          <div>
-            <strong>Student Management</strong>
-            <small>Admin panel</small>
-          </div>
+          <GraduationCap size={24} />
+          <strong>Student Management</strong>
+          <small>Register {getSession()}</small>
         </Link>
 
         <div className="login-panel-text">

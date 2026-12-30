@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Check, ClipboardCheck, Command, GraduationCap, LayoutDashboard, LogIn, Search, UserRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import Avatar from '../components/Avatar';
-import CourseChip from '../components/CourseChip';
-import SemesterTrack from '../components/SemesterTrack';
+import IdCard from '../components/IdCard';
 import ThemeToggle from '../components/ThemeToggle';
 import useTitle from '../hooks/useTitle';
 import dashboardShot from '../assets/screens/dashboard.png';
@@ -24,7 +22,7 @@ const features = [
       'Download the list as a CSV file'
     ],
     image: studentsShot,
-    width: 1024,
+    width: 1032,
     height: 760,
     alt: 'Students list with search, filters, sortable columns and course chips'
   },
@@ -38,7 +36,7 @@ const features = [
       'Roll numbers are always unique'
     ],
     image: formShot,
-    width: 1024,
+    width: 1032,
     height: 820,
     alt: 'Add student form with a live ID card preview'
   },
@@ -52,7 +50,7 @@ const features = [
       'Edit or delete from the same page'
     ],
     image: detailsShot,
-    width: 1024,
+    width: 1032,
     height: 760,
     alt: 'Student profile with semester timeline, contact details and ID card'
   },
@@ -66,7 +64,7 @@ const features = [
       'Works on phones and tablets'
     ],
     image: searchShot,
-    width: 1024,
+    width: 1032,
     height: 620,
     alt: 'Quick search box in dark mode showing matching students'
   }
@@ -126,32 +124,19 @@ function Landing() {
             <p className="hero-note">Built with MongoDB, Express, React and Node.js</p>
           </div>
 
+          {/* the dashboard lies on a register cover, with a sample id card on top */}
           <div className="hero-visual">
-            <div className="browser-frame">
-              <div className="browser-bar">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
+            <div className="screen-frame">
               <img
                 src={dashboardShot}
-                alt="Dashboard with stat cards, a chart of new admissions and students by course"
+                alt="Dashboard with the summary sheet, a chart of new admissions and students by course"
                 width="1280"
                 height="800"
               />
             </div>
 
-            {/* small sample card that shows the semester track */}
-            <div className="floating-card" aria-hidden="true">
-              <Avatar name="Simran Kaur" course="B.Tech CSE" size={42} />
-              <div>
-                <strong>Simran Kaur</strong>
-                <CourseChip course="B.Tech CSE" />
-                <div className="sem-cell">
-                  <SemesterTrack semester={7} />
-                  <span className="sem-label">Sem 7</span>
-                </div>
-              </div>
+            <div className="floating-id" aria-hidden="true">
+              <IdCard name="Simran Kaur" rollNo="CS160" course="B.Tech CSE" semester={7} city="Amritsar" />
             </div>
           </div>
         </section>
