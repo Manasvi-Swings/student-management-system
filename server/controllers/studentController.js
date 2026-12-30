@@ -216,6 +216,45 @@ const deleteStudent = async (req, res) => {
   }
 };
 
+// one csv cell: quotes when needed, and a ' in front of = + - @ so excel does not run it as a formula
+const csvCell = value => {
+  let text = value === undefined || value === null ? '' : String(value);
+  if (/^[=+\-@]/.test(text)) text = "'" + text;
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+};
+
+// GET /api/students/export - same filters and sort as the list, gives a csv file
+const exportStudents = async (req, res) => {
+  try {
+    const students = await Student.find(buildFilter(req.query))
+      .sort(buildSort(req.query))
+      .limit(5000);
+
+    const header = ['Name', 'Roll No', 'Email', 'Phone', 'Course', 'Semester', 'Gender', 'City', 'Added On'];
+    const rows = students.map(s =>
+      [
+        s.name,
+        s.rollNo,
+        s.email,
+        s.phone,
+        s.course,
+        s.semester,
+        s.gender,
+        s.city,
+        s.createdAt.toISOString().slice(0, 10)
+      ]
+        .map(csvCell)
+        .join(',')
+    );
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="students.csv"');
+    res.send([header.join(','), ...rows].join('\n'));
+  } catch (err) {
+    sendError(res, err);
+  }
+};
+
 // POST /api/students/delete-many  body: { ids: [...] }
 const deleteManyStudents = async (req, res) => {
   try {
@@ -247,5 +286,6 @@ module.exports = {
   addStudent,
   updateStudent,
   deleteStudent,
-  deleteManyStudents
+  deleteManyStudents,
+  exportStudents
 };
