@@ -7,7 +7,7 @@ A MERN stack web app to manage college student records. The admin can log in, ad
 ## Features
 
 **Dashboard**
-- Stat cards for total students, students added this month, average semester and gender split
+- Summary sheet with total students, students added this month, average semester and gender split
 - Charts for new admissions in the last 6 months, students by course, by semester and by city (made with Recharts)
 - Click a course, a city or a semester bar to open the list of those students
 - The admissions and semester charts can also be seen as a table
@@ -17,7 +17,7 @@ A MERN stack web app to manage college student records. The admin can log in, ad
 - Search by name, roll number, email or city
 - Filter by course, semester and gender, and sort by clicking any column heading
 - Filters are saved in the page address, so the back button and links keep them
-- Table view or card view
+- Table view with serial numbers, or card view
 - Quick view panel to see a student without leaving the list
 - Select many students and delete them together
 - Download the list (with the current filters) as a CSV file
@@ -37,6 +37,20 @@ A MERN stack web app to manage college student records. The admin can log in, ad
 - Confirm box before deleting, toast messages, loading placeholders and empty states
 - Works on phones: the sidebar turns into a menu
 - Keyboard friendly (visible focus, labels for icon buttons, Esc closes popups)
+
+## Design
+
+The look is based on the student register that every college office keeps:
+
+- The sidebar is the maroon cloth cover of the register, with a gold label for the app name and session
+- Pages are white sheets with faint blue ruled lines
+- The students table has serial numbers and a red margin line, like a register page
+- Hovered and selected rows look marked with a yellow highlighter
+- Course names look like rubber stamps, and the initials sit in a square photo box
+- The profile page has an "Admitted" stamp with the date and a printable ID card
+- Headings use Zilla Slab and the rest of the text uses Source Sans 3
+- Charts are drawn in one blue ink colour, and the semester chart goes from light to dark ink for year 1 to year 4
+- Dark mode uses the same idea with a darker cover and pages
 
 ## Screenshots
 
