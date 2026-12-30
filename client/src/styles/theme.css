@@ -29,6 +29,17 @@
   --warning: #f59e0b;
   --warning-soft: #fff4e0;
 
+  /* how much of the course colour is used for chip and avatar text */
+  --tag-mix: 55%;
+
+  /* dashboard: first stat card, and one shade per year of study (light to dark) */
+  --hero-1: #6d5dfc;
+  --hero-2: #4a39d6;
+  --year-1: #9ea1f5;
+  --year-2: #807ef3;
+  --year-3: #6659ea;
+  --year-4: #4d3ac2;
+
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
   --shadow-lg: 0 30px 70px -20px rgba(15, 23, 42, 0.35);
@@ -70,6 +81,16 @@
   --danger-soft: rgba(239, 68, 68, 0.15);
   --danger-text: #f87171;
   --warning-soft: rgba(245, 158, 11, 0.16);
+
+  --tag-mix: 78%;
+
+  /* in dark mode the later years are brighter */
+  --hero-1: #5b4ee6;
+  --hero-2: #3a2fae;
+  --year-1: #4f48b0;
+  --year-2: #6963dd;
+  --year-3: #8787ee;
+  --year-4: #a8acf9;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.6);

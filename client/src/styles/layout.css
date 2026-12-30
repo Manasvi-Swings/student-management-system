@@ -314,6 +314,12 @@
   margin: 4px 0 0;
 }
 
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .count {
   font-size: 20px;
   font-weight: 600;
