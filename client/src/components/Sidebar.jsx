@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { GraduationCap, LayoutDashboard, Settings, UserPlus, Users, X } from 'lucide-react';
+import { getSession } from '../utils/session';
 
 function Sidebar({ open, onClose }) {
   const location = useLocation();
@@ -22,17 +23,15 @@ function Sidebar({ open, onClose }) {
   return (
     <>
       <aside className={open ? 'sidebar open' : 'sidebar'}>
+        <button className="icon-btn close-menu" onClick={onClose} aria-label="Close menu">
+          <X size={20} />
+        </button>
+
+        {/* looks like the label on the cover of a register */}
         <div className="brand">
-          <span className="brand-icon">
-            <GraduationCap size={22} />
-          </span>
-          <div className="brand-text">
-            <strong>Student Management</strong>
-            <small>Admin panel</small>
-          </div>
-          <button className="icon-btn close-menu" onClick={onClose} aria-label="Close menu">
-            <X size={20} />
-          </button>
+          <GraduationCap size={24} />
+          <strong>Student Management</strong>
+          <small>Register {getSession()}</small>
         </div>
 
         <p className="nav-label">Menu</p>
