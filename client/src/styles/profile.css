@@ -1,34 +1,56 @@
-/* student details page - looks like an id card, the top border is the course colour (--c) */
-.profile-card {
+/* student details page: header with a banner in the course colour (--c), then two columns */
+.profile-page {
+  max-width: 1100px;
+}
+
+.profile-hero {
   --c: var(--primary);
   margin-top: 8px;
   padding: 0;
   overflow: hidden;
-  border-top: 6px solid var(--c);
 }
 
-.profile-top {
+/* dotted band, the same dots as the landing page */
+.profile-banner {
+  display: block;
+  height: 112px;
+  border-radius: 0;
+  background:
+    radial-gradient(color-mix(in srgb, var(--c) 30%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    linear-gradient(120deg, color-mix(in srgb, var(--c) 24%, var(--surface)), color-mix(in srgb, var(--c) 7%, var(--surface)));
+}
+
+.profile-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
   gap: 18px;
-  padding: 24px;
+  margin-top: -46px;
+  padding: 0 26px 24px;
 }
 
-.profile-name {
+.profile-head .avatar {
+  background: color-mix(in srgb, var(--c) 18%, var(--surface));
+  box-shadow: 0 0 0 5px var(--surface);
+}
+
+/* name and buttons start just below the banner */
+.profile-title {
   flex: 1;
-  min-width: 200px;
+  min-width: 220px;
+  padding-top: 58px;
 }
 
 .student-name {
   margin: 0 0 8px;
+  font-size: 28px;
 }
 
 .profile-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 14px;
 }
 
 .roll-badge {
@@ -41,19 +63,50 @@
   font-variant-numeric: tabular-nums;
 }
 
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
 .profile-actions {
   display: flex;
   gap: 8px;
+  padding-top: 62px;
 }
 
-.semester-progress {
-  padding: 20px 24px 24px;
-  border-top: 1px solid var(--border);
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: start;
+  gap: 18px;
+  margin-top: 18px;
 }
 
-.semester-progress h3 {
-  margin: 0 0 18px;
+.profile-main {
+  display: grid;
+  gap: 18px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-head h3 {
+  margin: 0;
   font-size: 16px;
+}
+
+.section-head span {
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
 /* 8 semesters joined by a line */
@@ -130,14 +183,14 @@
 
 .info-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 24px;
   margin: 0;
-  border-top: 1px solid var(--border);
 }
 
 .info-grid div {
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--border);
+  padding: 13px 0;
+  border-top: 1px solid var(--border);
 }
 
 .info-grid dt {
@@ -158,13 +211,215 @@
   color: var(--text);
 }
 
+.info-grid a:hover {
+  color: var(--primary-text);
+}
+
+.profile-side {
+  display: grid;
+  gap: 14px;
+}
+
+.profile-side .section-head {
+  margin-bottom: 0;
+}
+
+.print-btn {
+  width: 100%;
+}
+
+/* loading */
+.skeleton.circle.big {
+  width: 92px;
+  height: 92px;
+  box-shadow: 0 0 0 5px var(--surface);
+}
+
+.profile-head .skeleton.line {
+  margin-top: 10px;
+}
+
+.profile-head .skeleton.line.wide {
+  margin-top: 62px;
+}
+
+/* id card */
+.id-card {
+  --c: var(--primary);
+  width: 100%;
+  max-width: 380px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.id-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  /* darker shade of the course colour so white text is readable */
+  background: color-mix(in srgb, var(--c) 55%, #111827);
+  color: #fff;
+}
+
+.id-logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.id-head strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.id-head small {
+  font-size: 11.5px;
+  opacity: 0.82;
+}
+
+.id-body {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+}
+
+/* square photo spot like a real id card */
+.id-body .avatar {
+  border-radius: 12px;
+}
+
+.id-info {
+  min-width: 0;
+}
+
+.id-name {
+  display: block;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.id-roll {
+  display: inline-block;
+  margin: 4px 0 10px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.id-info dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.id-info dt {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.id-info dd {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.id-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding: 8px 16px 12px;
+  border-top: 1px dashed var(--border);
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.id-sign {
+  padding-top: 2px;
+  border-top: 1px solid var(--text-soft);
+  font-style: italic;
+}
+
+/* print: hide the app and print only the id card */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  #root {
+    display: none;
+  }
+
+  .print-sheet {
+    display: block;
+    padding: 10mm;
+    /* always print in light colours */
+    --surface: #ffffff;
+    --surface-2: #f3f4f8;
+    --border: #d3d7e6;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --text-soft: #94a3b8;
+    --tag-mix: 55%;
+  }
+
+  .print-sheet .id-card {
+    width: 86mm;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+@media (max-width: 1000px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-side .id-card {
+    margin: 0 auto;
+  }
+}
+
 @media (max-width: 768px) {
+  .profile-head {
+    padding: 0 18px 20px;
+  }
+
+  .profile-title {
+    flex-basis: 100%;
+    padding-top: 0;
+  }
+
+  .student-name {
+    font-size: 24px;
+  }
+
   .info-grid {
     grid-template-columns: 1fr;
   }
 
   .profile-actions {
     width: 100%;
+    padding-top: 0;
   }
 
   .profile-actions .btn {

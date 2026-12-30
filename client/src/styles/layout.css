@@ -424,6 +424,19 @@
   .search-trigger-text {
     display: none;
   }
+
+  /* only the current page name fits in the top bar */
+  .breadcrumb li:not(:last-child) {
+    display: none;
+  }
+
+  .breadcrumb li {
+    white-space: nowrap;
+  }
+
+  .breadcrumb li svg {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
