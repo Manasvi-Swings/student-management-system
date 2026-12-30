@@ -94,9 +94,63 @@ const getStats = async (req, res) => {
     const recent = await Student.find()
       .sort({ createdAt: -1, _id: -1 })
       .limit(5)
-      .select('name rollNo course createdAt');
+      .select('name rollNo course semester createdAt');
 
-    res.json({ total, byCourse, bySemester, byGender, recent });
+    // average semester of all students
+    const average = await Student.aggregate([
+      { $group: { _id: null, value: { $avg: '$semester' } } }
+    ]);
+    const avgSemester = average.length ? Math.round(average[0].value * 10) / 10 : 0;
+
+    // students added in the current month
+    const now = new Date();
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    const addedThisMonth = await Student.countDocuments({ createdAt: { $gte: monthStart } });
+
+    // students added in each of the last 6 months (months with no students are 0)
+    const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 5, 1);
+    const monthly = await Student.aggregate([
+      { $match: { createdAt: { $gte: sixMonthsAgo } } },
+      {
+        $group: {
+          _id: { year: { $year: '$createdAt' }, month: { $month: '$createdAt' } },
+          count: { $sum: 1 }
+        }
+      }
+    ]);
+    const byMonth = [];
+    for (let i = 5; i >= 0; i--) {
+      const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const found = monthly.find(
+        m => m._id.year === date.getFullYear() && m._id.month === date.getMonth() + 1
+      );
+      byMonth.push({
+        month: date.toLocaleString('en-US', { month: 'short' }),
+        year: date.getFullYear(),
+        count: found ? found.count : 0
+      });
+    }
+
+    // top 5 cities
+    const byCity = await Student.aggregate([
+      { $match: { city: { $nin: [null, ''] } } },
+      { $group: { _id: '$city', count: { $sum: 1 } } },
+      { $sort: { count: -1, _id: 1 } },
+      { $limit: 5 },
+      { $project: { _id: 0, city: '$_id', count: 1 } }
+    ]);
+
+    res.json({
+      total,
+      addedThisMonth,
+      avgSemester,
+      byCourse,
+      bySemester,
+      byGender,
+      byMonth,
+      byCity,
+      recent
+    });
   } catch (err) {
     sendError(res, err);
   }
