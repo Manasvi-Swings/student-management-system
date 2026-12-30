@@ -59,7 +59,6 @@ function StudentDetails() {
     return (
       <div className="profile-page" aria-busy="true">
         <div className="card profile-hero">
-          <span className="skeleton profile-banner"></span>
           <div className="profile-head">
             <span className="skeleton circle big"></span>
             <div>
@@ -98,9 +97,8 @@ function StudentDetails() {
       {student && (
         <>
           <section className="card profile-hero" style={{ '--c': getCourseColor(student.course) }}>
-            <div className="profile-banner" aria-hidden="true"></div>
             <div className="profile-head">
-              <Avatar name={student.name} course={student.course} size={92} />
+              <Avatar name={student.name} course={student.course} size={88} />
               <div className="profile-title">
                 <h2 className="student-name">{student.name}</h2>
                 <div className="profile-meta">
@@ -116,6 +114,11 @@ function StudentDetails() {
                   )}
                 </div>
               </div>
+              {/* like the stamp put on an admission form */}
+              <span className="admit-stamp" aria-hidden="true">
+                <strong>Admitted</strong>
+                <small>{formatDate(student.createdAt)}</small>
+              </span>
               <div className="profile-actions">
                 <Link to={`/students/${student._id}/edit`} className="btn btn-light">
                   <Pencil size={16} /> Edit

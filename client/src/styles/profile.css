@@ -1,4 +1,4 @@
-/* student details page: header with a banner in the course colour (--c), then two columns */
+/* student details page: an entry of the register, then two columns */
 .profile-page {
   max-width: 1100px;
 }
@@ -7,43 +7,25 @@
   --c: var(--primary);
   margin-top: 8px;
   padding: 0;
-  overflow: hidden;
-}
-
-/* dotted band, the same dots as the landing page */
-.profile-banner {
-  display: block;
-  height: 112px;
-  border-radius: 0;
-  background:
-    radial-gradient(color-mix(in srgb, var(--c) 30%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
-    linear-gradient(120deg, color-mix(in srgb, var(--c) 24%, var(--surface)), color-mix(in srgb, var(--c) 7%, var(--surface)));
+  border-top: 3px solid var(--cover);
 }
 
 .profile-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 18px;
-  margin-top: -46px;
-  padding: 0 26px 24px;
+  gap: 20px;
+  padding: 24px 26px;
 }
 
-.profile-head .avatar {
-  background: color-mix(in srgb, var(--c) 18%, var(--surface));
-  box-shadow: 0 0 0 5px var(--surface);
-}
-
-/* name and buttons start just below the banner */
 .profile-title {
   flex: 1;
   min-width: 220px;
-  padding-top: 58px;
 }
 
 .student-name {
   margin: 0 0 8px;
-  font-size: 28px;
+  font-size: 30px;
 }
 
 .profile-meta {
@@ -54,10 +36,10 @@
 }
 
 .roll-badge {
-  padding: 3px 10px;
-  border-radius: 999px;
+  padding: 1px 8px;
+  border-radius: 4px;
   background: var(--surface-hover);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
@@ -68,14 +50,37 @@
   align-items: center;
   gap: 5px;
   color: var(--text-muted);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 14.5px;
+}
+
+/* rubber stamp with the date the student was added */
+.admit-stamp {
+  display: grid;
+  justify-items: center;
+  padding: 5px 14px 6px;
+  border: 3px double var(--primary-text);
+  border-radius: 8px;
+  color: var(--primary-text);
+  font-family: var(--font-head);
+  line-height: 1.15;
+  opacity: 0.85;
+  transform: rotate(-6deg);
+}
+
+.admit-stamp strong {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.admit-stamp small {
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .profile-actions {
   display: flex;
   gap: 8px;
-  padding-top: 62px;
 }
 
 .profile-grid {
@@ -146,7 +151,7 @@
 
 .timeline li.done::before,
 .timeline li.current::before {
-  background: var(--primary);
+  background: var(--ink);
 }
 
 .timeline .dot {
@@ -165,8 +170,8 @@
 }
 
 .timeline li.done .dot {
-  border-color: var(--primary);
-  background: var(--primary);
+  border-color: var(--ink);
+  background: var(--ink);
   color: #fff;
 }
 
@@ -190,7 +195,7 @@
 
 .info-grid div {
   padding: 13px 0;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--rule);
 }
 
 .info-grid dt {
@@ -230,18 +235,15 @@
 
 /* loading */
 .skeleton.circle.big {
-  width: 92px;
-  height: 92px;
-  box-shadow: 0 0 0 5px var(--surface);
+  width: 88px;
+  height: 88px;
+  border-radius: 6px;
 }
 
 .profile-head .skeleton.line {
   margin-top: 10px;
 }
 
-.profile-head .skeleton.line.wide {
-  margin-top: 62px;
-}
 
 /* id card */
 .id-card {
@@ -250,7 +252,7 @@
   max-width: 380px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--surface);
   box-shadow: var(--shadow-md);
   color: var(--text);
@@ -262,9 +264,9 @@
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
-  /* darker shade of the course colour so white text is readable */
-  background: color-mix(in srgb, var(--c) 55%, #111827);
-  color: #fff;
+  /* same maroon and gold as the register cover */
+  background: var(--cover);
+  color: var(--cover-text);
 }
 
 .id-logo {
@@ -272,13 +274,16 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  border-radius: 4px;
+  color: var(--gold);
 }
 
 .id-head strong {
   display: block;
-  font-size: 14px;
+  color: var(--gold);
+  font-family: var(--font-head);
+  font-size: 15px;
   line-height: 1.2;
 }
 
@@ -295,7 +300,7 @@
 
 /* square photo spot like a real id card */
 .id-body .avatar {
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .id-info {
@@ -305,7 +310,8 @@
 .id-name {
   display: block;
   overflow: hidden;
-  font-size: 16px;
+  font-family: var(--font-head);
+  font-size: 17px;
   line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -315,7 +321,7 @@
   display: inline-block;
   margin: 4px 0 10px;
   padding: 1px 8px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--surface-2);
   font-size: 12px;
   font-weight: 700;
@@ -401,12 +407,11 @@
 
 @media (max-width: 768px) {
   .profile-head {
-    padding: 0 18px 20px;
+    padding: 20px 18px;
   }
 
-  .profile-title {
-    flex-basis: 100%;
-    padding-top: 0;
+  .admit-stamp {
+    display: none;
   }
 
   .student-name {
@@ -419,7 +424,6 @@
 
   .profile-actions {
     width: 100%;
-    padding-top: 0;
   }
 
   .profile-actions .btn {
