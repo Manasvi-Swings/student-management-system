@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Topbar from './Topbar';
 import CommandPalette from './CommandPalette';
@@ -10,6 +10,12 @@ function Layout() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const closePalette = useCallback(() => setPaletteOpen(false), []);
+  const { pathname } = useLocation();
+
+  // a new page starts at the top
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   // Ctrl + K (or Cmd + K on Mac) opens the quick search from any page
   useEffect(() => {
@@ -29,7 +35,10 @@ function Layout() {
       <div className="main">
         <Topbar onMenuClick={() => setMenuOpen(true)} onSearchClick={() => setPaletteOpen(true)} />
         <main className="container">
-          <Outlet />
+          {/* the key makes the page fade in again when the address changes */}
+          <div className="page" key={pathname}>
+            <Outlet />
+          </div>
         </main>
       </div>
       {paletteOpen && <CommandPalette onClose={closePalette} />}

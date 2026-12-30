@@ -17,6 +17,17 @@
   padding: 26px 28px 40px;
 }
 
+/* short fade when a new page opens */
+.page {
+  animation: page-in 0.2s ease-out;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* sidebar */
 .sidebar {
   position: sticky;
@@ -444,6 +455,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .page,
   .sidebar,
   .menu {
     transition: none;
