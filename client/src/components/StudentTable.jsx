@@ -14,7 +14,8 @@ const columns = [
   { key: 'city', label: 'City' }
 ];
 
-function StudentTable({ students, sortBy, order, onSort, selected, onSelect, onSelectAll, onView, onDelete }) {
+// startIndex is used for the serial numbers (page 2 starts after the students of page 1)
+function StudentTable({ students, startIndex = 0, sortBy, order, onSort, selected, onSelect, onSelectAll, onView, onDelete }) {
   const allChecked = students.every(s => selected.includes(s._id));
   const someChecked = !allChecked && students.some(s => selected.includes(s._id));
 
@@ -38,6 +39,7 @@ function StudentTable({ students, sortBy, order, onSort, selected, onSelect, onS
                 aria-label="Select all students on this page"
               />
             </th>
+            <th className="no-col">No.</th>
             {columns.map(col => {
               const active = sortBy === col.key;
               return (
@@ -64,7 +66,7 @@ function StudentTable({ students, sortBy, order, onSort, selected, onSelect, onS
           </tr>
         </thead>
         <tbody>
-          {students.map(student => {
+          {students.map((student, i) => {
             const isSelected = selected.includes(student._id);
             return (
               <tr key={student._id} className={isSelected ? 'selected' : ''}>
@@ -76,6 +78,7 @@ function StudentTable({ students, sortBy, order, onSort, selected, onSelect, onS
                     aria-label={`Select ${student.name}`}
                   />
                 </td>
+                <td className="no-col">{String(startIndex + i + 1).padStart(2, '0')}</td>
                 <td>
                   <div className="student-cell">
                     <Avatar name={student.name} course={student.course} />

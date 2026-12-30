@@ -415,6 +415,7 @@ function Students() {
           {view === 'table' ? (
             <StudentTable
               students={students}
+              startIndex={(page - 1) * PAGE_SIZE}
               sortBy={sortBy}
               order={order}
               onSort={handleSort}
