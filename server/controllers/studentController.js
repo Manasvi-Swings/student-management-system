@@ -249,7 +249,8 @@ const exportStudents = async (req, res) => {
 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="students.csv"');
-    res.send([header.join(','), ...rows].join('\n'));
+    // the BOM at the start tells Excel that the file is UTF-8
+    res.send('﻿' + [header.join(','), ...rows].join('\n'));
   } catch (err) {
     sendError(res, err);
   }
