@@ -22,28 +22,41 @@ const sendError = (res, err) => {
 // escape special characters so the search text is used as plain text in regex
 const escapeRegex = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const sortFields = ['name', 'rollNo', 'semester', 'createdAt'];
+const sortFields = ['name', 'rollNo', 'course', 'semester', 'city', 'createdAt'];
 
-// GET /api/students?search=&course=&semester=&page=&limit=&sortBy=&order=
+// mongodb filter from the search, course, semester and gender in the url
+const buildFilter = query => {
+  const { search, course, semester, gender } = query;
+  const filter = {};
+
+  if (search) {
+    const regex = new RegExp(escapeRegex(String(search).trim()), 'i');
+    filter.$or = [{ name: regex }, { rollNo: regex }, { email: regex }, { city: regex }];
+  }
+  if (course) filter.course = course;
+  if (semester) filter.semester = semester;
+  if (gender) filter.gender = gender;
+
+  return filter;
+};
+
+// sort from the url, newest first if nothing is given
+const buildSort = query => {
+  const sortBy = sortFields.includes(query.sortBy) ? query.sortBy : 'createdAt';
+  const order = query.order === 'asc' ? 1 : -1;
+  return { [sortBy]: order, _id: order };
+};
+
+// GET /api/students?search=&course=&semester=&gender=&page=&limit=&sortBy=&order=
 const getStudents = async (req, res) => {
   try {
-    const { search, course, semester } = req.query;
     const page = Math.max(parseInt(req.query.page) || 1, 1);
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 50);
-    const sortBy = sortFields.includes(req.query.sortBy) ? req.query.sortBy : 'createdAt';
-    const order = req.query.order === 'asc' ? 1 : -1;
-    const filter = {};
-
-    if (search) {
-      const regex = new RegExp(escapeRegex(search.trim()), 'i');
-      filter.$or = [{ name: regex }, { rollNo: regex }, { email: regex }];
-    }
-    if (course) filter.course = course;
-    if (semester) filter.semester = semester;
+    const filter = buildFilter(req.query);
 
     const total = await Student.countDocuments(filter);
     const students = await Student.find(filter)
-      .sort({ [sortBy]: order, _id: order })
+      .sort(buildSort(req.query))
       .skip((page - 1) * limit)
       .limit(limit);
 
