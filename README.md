@@ -1,22 +1,42 @@
 # Student Management System
 
-A MERN stack web app to manage student records. The admin can log in, add, edit, delete and search students, and see a dashboard with the numbers.
+A MERN stack web app to manage college student records. The admin can log in, add, edit, delete and search students, see charts on a dashboard, and print a student ID card.
 
 **Live demo:** coming soon
 
 ## Features
 
-- Home page that shows what the app does, with screenshots
-- Admin login with JWT (password is saved as a bcrypt hash)
+**Dashboard**
+- Stat cards for total students, students added this month, average semester and gender split
+- Charts for new admissions in the last 6 months, students by course, by semester and by city (made with Recharts)
+- Click a course, a city or a semester bar to open the list of those students
+- The admissions and semester charts can also be seen as a table
+
+**Students**
 - Add, edit, view and delete students
-- Search by name, roll number or email
-- Filter by course and semester, sorting and pagination
-- Dashboard with total students, course mix, semester wise counts and recently added students
-- Every course has its own colour, and each student's semester is shown as a progress track
+- Search by name, roll number, email or city
+- Filter by course, semester and gender, and sort by clicking any column heading
+- Filters are saved in the page address, so the back button and links keep them
+- Table view or card view
+- Quick view panel to see a student without leaving the list
+- Select many students and delete them together
+- Download the list (with the current filters) as a CSV file
+
+**Student profile**
+- Profile page with contact details and a timeline of all 8 semesters
+- Student ID card that can be printed
+- The add / edit form shows a live preview of the ID card while typing
+
+**Other**
+- Home page with screenshots, and a login page with a photo
+- Admin login with JWT (password is saved as a bcrypt hash)
+- Settings page to change the admin name, password and theme
+- Light and dark mode (or follow the computer setting)
+- Quick search with **Ctrl + K** (Cmd + K on Mac) from any page
 - Form validation on both frontend and backend
-- Confirm box before deleting, toast messages after saving and loading placeholders
-- Sidebar layout that turns into a menu on mobile screens
-- Keyboard friendly (visible focus, labels for icon buttons)
+- Confirm box before deleting, toast messages, loading placeholders and empty states
+- Works on phones: the sidebar turns into a menu
+- Keyboard friendly (visible focus, labels for icon buttons, Esc closes popups)
 
 ## Screenshots
 
@@ -32,27 +52,48 @@ A MERN stack web app to manage student records. The admin can log in, add, edit,
 
 ![Dashboard](screenshots/dashboard.png)
 
+**Dashboard in dark mode**
+
+![Dashboard in dark mode](screenshots/dashboard-dark.png)
+
 **Students list**
 
 ![Students](screenshots/students.png)
 
-**Add student**
+**Card view**
+
+![Card view](screenshots/students-cards.png)
+
+**Quick view**
+
+![Quick view](screenshots/quick-view.png)
+
+**Quick search (Ctrl + K)**
+
+![Quick search](screenshots/quick-search.png)
+
+**Add student with ID card preview**
 
 ![Add Student](screenshots/add-student.png)
 
-**Student details**
+**Student profile**
 
-![Student Details](screenshots/student-details.png)
+![Student profile](screenshots/student-details.png)
+
+**Settings**
+
+![Settings](screenshots/settings.png)
 
 **Mobile view**
 
-<img src="screenshots/mobile.png" alt="Mobile view" width="300">
+<img src="screenshots/mobile-dashboard.png" alt="Dashboard on a phone" width="260"> <img src="screenshots/mobile-students.png" alt="Students on a phone" width="260">
 
 ## Tech Stack
 
-- **Frontend:** React (Vite), React Router, Axios, Lucide icons
+- **Frontend:** React (Vite), React Router, Axios, Recharts, Lucide icons
 - **Backend:** Node.js, Express
 - **Database:** MongoDB with Mongoose
+- **Auth:** JSON Web Token, bcryptjs
 - **Photos:** free photos from [Pexels](https://www.pexels.com) (home page and login page)
 - **Deployment:** Render (frontend and backend), MongoDB Atlas (database)
 
@@ -63,12 +104,17 @@ student-management-system/
   client/                 React frontend
     src/
       api/                axios instance
-      components/         Sidebar, Layout, StudentTable, StudentForm, Pagination, ConfirmDialog,
-                          Toast, EmptyState, Avatar, CourseChip, SemesterTrack, ProtectedRoute
-      context/            AuthContext (login state)
+      components/         Layout, Sidebar, Topbar, ProfileMenu, CommandPalette, StudentTable,
+                          StudentGrid, StudentDrawer, StudentForm, IdCard, Pagination,
+                          ConfirmDialog, Toast, EmptyState, TableSkeleton, Avatar, CourseChip,
+                          SemesterTrack, ThemeToggle, ProtectedRoute
+        charts/           ChartCard, AdmissionsChart, SemesterChart, Sparkline, RankedBars,
+                          ChartTooltip
+      context/            AuthContext (login state), ThemeContext (light / dark mode)
       hooks/              useTitle
       pages/              Landing, Login, Dashboard, Students, AddStudent, EditStudent,
-                          StudentDetails, NotFound
+                          StudentDetails, Settings, NotFound
+      styles/             css files (theme.css has all the colours)
       assets/             photos and screenshots used on the home page
       utils/              colour for each course
   server/                 Express backend
@@ -81,6 +127,7 @@ student-management-system/
     utils/                default admin
     seed.js               adds sample students
     createAdmin.js        creates the admin account
+  screenshots/            images used in this README
   render.yaml             Render deployment config
 ```
 
@@ -122,7 +169,7 @@ Then run:
 
 ```
 npm run create-admin   # creates the admin from .env
-npm run seed           # optional - adds 12 sample students (old students are removed)
+npm run seed           # optional - adds 30 sample students (old students are removed)
 npm run dev            # starts the server on http://localhost:5000
 ```
 
@@ -146,19 +193,25 @@ VITE_API_URL=http://localhost:5000/api
 
 ## API Endpoints
 
-All `/api/students` routes need the header `Authorization: Bearer <token>`.
+All routes except login need the header `Authorization: Bearer <token>`.
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | /api/auth/login | Admin login, returns a token |
 | GET | /api/auth/me | Details of the logged in admin |
-| GET | /api/students | List students (query: search, course, semester, sortBy, order, page, limit) |
+| PUT | /api/auth/me | Change the admin name |
+| PUT | /api/auth/password | Change the admin password |
+| GET | /api/students | List students (query: search, course, semester, gender, sortBy, order, page, limit) |
 | POST | /api/students | Add a student |
 | GET | /api/students/:id | Get one student |
 | PUT | /api/students/:id | Update a student |
 | DELETE | /api/students/:id | Delete a student |
+| POST | /api/students/delete-many | Delete many students (body: `{ "ids": [...] }`) |
+| GET | /api/students/export | Download students as a CSV file (same filters as the list) |
 | GET | /api/students/courses | List of courses |
 | GET | /api/students/stats | Numbers for the dashboard |
+
+`search` looks in the name, roll number, email and city.
 
 Example body for adding a student:
 
