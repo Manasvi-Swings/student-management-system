@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Student = require('../models/Student');
 
 // send a clear message for common mongoose errors
@@ -215,6 +216,29 @@ const deleteStudent = async (req, res) => {
   }
 };
 
+// POST /api/students/delete-many  body: { ids: [...] }
+const deleteManyStudents = async (req, res) => {
+  try {
+    const { ids } = req.body || {};
+
+    if (!Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({ message: 'Please select at least one student' });
+    }
+    if (ids.length > 100 || !ids.every(id => mongoose.isValidObjectId(id))) {
+      return res.status(400).json({ message: 'Invalid list of students' });
+    }
+
+    const result = await Student.deleteMany({ _id: { $in: ids } });
+    const count = result.deletedCount;
+    res.json({
+      message: `${count} ${count === 1 ? 'student' : 'students'} deleted`,
+      deleted: count
+    });
+  } catch (err) {
+    sendError(res, err);
+  }
+};
+
 module.exports = {
   getStudents,
   getCourses,
@@ -222,5 +246,6 @@ module.exports = {
   getStudentById,
   addStudent,
   updateStudent,
-  deleteStudent
+  deleteStudent,
+  deleteManyStudents
 };

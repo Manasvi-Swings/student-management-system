@@ -6,7 +6,8 @@ const {
   getStudentById,
   addStudent,
   updateStudent,
-  deleteStudent
+  deleteStudent,
+  deleteManyStudents
 } = require('../controllers/studentController');
 const { protect } = require('../middleware/auth');
 
@@ -19,6 +20,7 @@ router.get('/', getStudents);
 router.post('/', addStudent);
 router.get('/courses', getCourses);
 router.get('/stats', getStats);
+router.post('/delete-many', deleteManyStudents);
 router.get('/:id', getStudentById);
 router.put('/:id', updateStudent);
 router.delete('/:id', deleteStudent);
