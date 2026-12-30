@@ -1,100 +1,118 @@
-/* colours, fonts and sizes used everywhere - dark mode only changes these values */
+/* colours, fonts and sizes used everywhere - dark mode only changes these values
+   the look comes from a college student register: maroon cloth cover with gold
+   lettering, white ruled pages, blue-black ink, a red margin line and a highlighter */
 :root {
-  --bg: #f4f5fb;
+  --bg: #eef0f3;
   --surface: #ffffff;
-  --surface-2: #f8f9fd;
-  --surface-hover: #f1f2fa;
-  --border: #e4e6f0;
-  --border-strong: #d3d7e6;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --text-soft: #94a3b8;
+  --surface-2: #f6f7f9;
+  --surface-hover: #f0f2f5;
+  --border: #dde1e8;
+  --border-strong: #c4cad4;
+  --rule: #d8e2f0;
+  --margin: #e6a1aa;
+  --highlight: #fff6d1;
+  --highlight-strong: #ffeaa0;
+  --text: #1c2230;
+  --text-muted: #5a6375;
+  --text-soft: #8b93a4;
 
-  --primary: #6d5dfc;
-  --primary-hover: #5b4af0;
-  --primary-soft: #eeebff;
-  --primary-text: #5141e0;
+  --primary: #7a2232;
+  --primary-hover: #651b29;
+  --primary-soft: #f7eaec;
+  --primary-text: #8c2a3c;
 
-  --sidebar-bg: #1e1b4b;
-  --sidebar-bg-2: #2b2770;
-  --sidebar-text: #cfccf6;
-  --sidebar-muted: #8e8acb;
+  /* sidebar = cover of the register */
+  --cover: #6b1d2a;
+  --cover-2: #7d2433;
+  --cover-text: #f1e4e6;
+  --cover-muted: #c9a3aa;
+  --gold: #d8b45a;
 
-  --success: #10b981;
-  --success-soft: #e7f8f1;
-  --success-text: #047857;
-  --danger: #ef4444;
-  --danger-soft: #fdecec;
-  --danger-text: #c53030;
-  --warning: #f59e0b;
-  --warning-soft: #fff4e0;
+  /* blue ink for the charts */
+  --ink: #2a4d8f;
+  --ink-soft: #e6edf8;
 
-  /* how much of the course colour is used for chip and avatar text */
-  --tag-mix: 55%;
+  --success: #2f7d4f;
+  --success-soft: #e6f3eb;
+  --success-text: #1f6b3e;
+  --danger: #c0392b;
+  --danger-hover: #a93226;
+  --danger-soft: #fbeceb;
+  --danger-text: #a8291c;
+  --warning: #c88a12;
+  --warning-soft: #fdf3dc;
 
-  /* dashboard: first stat card, and one shade per year of study (light to dark) */
-  --hero-1: #6d5dfc;
-  --hero-2: #4a39d6;
-  --year-1: #9ea1f5;
-  --year-2: #807ef3;
-  --year-3: #6659ea;
-  --year-4: #4d3ac2;
+  /* how much of the course colour is used for stamp and photo text */
+  --tag-mix: 60%;
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
-  --shadow-lg: 0 30px 70px -20px rgba(15, 23, 42, 0.35);
-  --focus-ring: 0 0 0 3px rgba(109, 93, 252, 0.3);
+  /* one shade of ink per year of study (light to dark) */
+  --year-1: #95b2e5;
+  --year-2: #698fd2;
+  --year-3: #436cb9;
+  --year-4: #254c96;
 
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
+  --shadow-sm: 0 1px 0 rgba(28, 34, 48, 0.04);
+  --shadow-md: 0 10px 28px -14px rgba(28, 34, 48, 0.28);
+  --shadow-lg: 0 26px 60px -22px rgba(28, 34, 48, 0.45);
+  --focus-ring: 0 0 0 3px rgba(122, 34, 50, 0.2);
 
-  --font: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-  --sidebar-width: 256px;
+  --radius-sm: 5px;
+  --radius: 7px;
+  --radius-lg: 9px;
+  --radius-xl: 14px;
+
+  --font: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --font-head: 'Zilla Slab', Georgia, serif;
+  --sidebar-width: 248px;
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #0b1020;
-  --surface: #121a2f;
-  --surface-2: #161f37;
-  --surface-hover: #1b2541;
-  --border: #243050;
-  --border-strong: #31406a;
-  --text: #e7eaf6;
-  --text-muted: #9aa5c2;
-  --text-soft: #67739a;
+  --bg: #111318;
+  --surface: #181b22;
+  --surface-2: #1e222a;
+  --surface-hover: #232833;
+  --border: #2b303b;
+  --border-strong: #3a4150;
+  --rule: #262d3b;
+  --margin: #6e3540;
+  --highlight: rgba(250, 204, 21, 0.07);
+  --highlight-strong: rgba(250, 204, 21, 0.14);
+  --text: #e7e9ee;
+  --text-muted: #a3aab8;
+  --text-soft: #6f7787;
 
-  --primary: #7c6dff;
-  --primary-hover: #9082ff;
-  --primary-soft: rgba(124, 109, 255, 0.16);
-  --primary-text: #ada3ff;
+  --primary: #9b2f43;
+  --primary-hover: #b03a50;
+  --primary-soft: rgba(196, 84, 106, 0.16);
+  --primary-text: #f0a3b0;
 
-  --sidebar-bg: #0e1329;
-  --sidebar-bg-2: #1b2245;
-  --sidebar-text: #c6cbea;
-  --sidebar-muted: #7983ad;
+  --cover: #3b141d;
+  --cover-2: #4d1a26;
+  --cover-text: #ead9dc;
+  --cover-muted: #b08890;
+  --gold: #d9b765;
 
-  --success-soft: rgba(16, 185, 129, 0.15);
-  --success-text: #34d399;
-  --danger-soft: rgba(239, 68, 68, 0.15);
-  --danger-text: #f87171;
-  --warning-soft: rgba(245, 158, 11, 0.16);
+  --ink: #6b91d6;
+  --ink-soft: rgba(107, 145, 214, 0.16);
 
-  --tag-mix: 78%;
+  --success-soft: rgba(47, 125, 79, 0.2);
+  --success-text: #6fcf97;
+  --danger-soft: rgba(217, 83, 79, 0.16);
+  --danger-text: #f08a85;
+  --warning-soft: rgba(200, 138, 18, 0.16);
+
+  --tag-mix: 50%;
 
   /* in dark mode the later years are brighter */
-  --hero-1: #5b4ee6;
-  --hero-2: #3a2fae;
-  --year-1: #4f48b0;
-  --year-2: #6963dd;
-  --year-3: #8787ee;
-  --year-4: #a8acf9;
+  --year-1: #33589d;
+  --year-2: #5279c1;
+  --year-3: #799bda;
+  --year-4: #a5bfec;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 30px 70px -20px rgba(0, 0, 0, 0.75);
-  --focus-ring: 0 0 0 3px rgba(124, 109, 255, 0.4);
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 28px -14px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 26px 60px -22px rgba(0, 0, 0, 0.75);
+  --focus-ring: 0 0 0 3px rgba(240, 163, 176, 0.28);
   color-scheme: dark;
 }

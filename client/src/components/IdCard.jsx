@@ -1,13 +1,7 @@
 import { GraduationCap } from 'lucide-react';
 import Avatar from './Avatar';
 import { getCourseColor } from '../utils/courseColors';
-
-// academic session like "2026-27", a new session starts in July
-const getSession = () => {
-  const now = new Date();
-  const start = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
-  return `${start}-${String(start + 1).slice(2)}`;
-};
+import { getSession } from '../utils/session';
 
 // student id card, used on the details page (can be printed) and as a live preview in the form
 function IdCard({ name, rollNo, course, semester, city }) {
