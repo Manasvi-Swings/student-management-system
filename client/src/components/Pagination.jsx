@@ -16,52 +16,43 @@ function getPages(page, totalPages) {
   return pages;
 }
 
-function Pagination({ page, totalPages, total, pageSize, onPageChange }) {
+function Pagination({ page, totalPages, onPageChange }) {
   if (totalPages <= 1) return null;
-
-  const from = (page - 1) * pageSize + 1;
-  const to = Math.min(page * pageSize, total);
 
   return (
     <nav className="pagination" aria-label="Pages">
-      <span className="page-info">
-        Showing {from}–{to} of {total}
-      </span>
+      <button
+        className="page-btn"
+        disabled={page <= 1}
+        onClick={() => onPageChange(page - 1)}
+        aria-label="Previous page"
+      >
+        <ChevronLeft size={18} />
+      </button>
 
-      <div className="page-buttons">
-        <button
-          className="page-btn"
-          disabled={page <= 1}
-          onClick={() => onPageChange(page - 1)}
-          aria-label="Previous page"
-        >
-          <ChevronLeft size={18} />
-        </button>
+      {getPages(page, totalPages).map((p, i) =>
+        p === '...' ? (
+          <span key={'dots' + i} className="page-dots">...</span>
+        ) : (
+          <button
+            key={p}
+            className={p === page ? 'page-btn active' : 'page-btn'}
+            onClick={() => onPageChange(p)}
+            aria-current={p === page ? 'page' : undefined}
+          >
+            {p}
+          </button>
+        )
+      )}
 
-        {getPages(page, totalPages).map((p, i) =>
-          p === '...' ? (
-            <span key={'dots' + i} className="page-dots">...</span>
-          ) : (
-            <button
-              key={p}
-              className={p === page ? 'page-btn active' : 'page-btn'}
-              onClick={() => onPageChange(p)}
-              aria-current={p === page ? 'page' : undefined}
-            >
-              {p}
-            </button>
-          )
-        )}
-
-        <button
-          className="page-btn"
-          disabled={page >= totalPages}
-          onClick={() => onPageChange(page + 1)}
-          aria-label="Next page"
-        >
-          <ChevronRight size={18} />
-        </button>
-      </div>
+      <button
+        className="page-btn"
+        disabled={page >= totalPages}
+        onClick={() => onPageChange(page + 1)}
+        aria-label="Next page"
+      >
+        <ChevronRight size={18} />
+      </button>
     </nav>
   );
 }
