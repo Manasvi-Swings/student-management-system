@@ -1,87 +1,60 @@
-import { useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { GraduationCap, LayoutDashboard, LogOut, Menu, UserPlus, Users, X } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import ThemeToggle from './ThemeToggle';
+import { useEffect } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { GraduationCap, LayoutDashboard, UserPlus, Users, X } from 'lucide-react';
 
-function Sidebar() {
-  const { admin, logout } = useAuth();
-  const navigate = useNavigate();
+function Sidebar({ open, onClose }) {
   const location = useLocation();
-  const [open, setOpen] = useState(false);
 
   // "Students" stays active on the list, details and edit pages
   const onStudentPages =
     location.pathname.startsWith('/students') && location.pathname !== '/students/add';
 
-  const closeMenu = () => setOpen(false);
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
+  // close the mobile menu with the Esc key
+  useEffect(() => {
+    if (!open) return;
+    const onKey = e => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
 
   return (
     <>
-      {/* top bar, only shown on small screens */}
-      <header className="mobile-bar">
-        <span className="brand-small">
-          <GraduationCap size={20} /> Student Management
-        </span>
-        <button className="icon-btn" onClick={() => setOpen(true)} aria-label="Open menu">
-          <Menu size={22} />
-        </button>
-      </header>
-
       <aside className={open ? 'sidebar open' : 'sidebar'}>
         <div className="brand">
           <span className="brand-icon">
             <GraduationCap size={22} />
           </span>
-          <div>
+          <div className="brand-text">
             <strong>Student Management</strong>
             <small>Admin panel</small>
           </div>
-          <button className="icon-btn close-menu" onClick={closeMenu} aria-label="Close menu">
+          <button className="icon-btn close-menu" onClick={onClose} aria-label="Close menu">
             <X size={20} />
           </button>
         </div>
 
+        <p className="nav-label">Menu</p>
         <nav className="side-nav">
-          <NavLink to="/dashboard" onClick={closeMenu}>
-            <LayoutDashboard size={18} /> Dashboard
+          <NavLink to="/dashboard" onClick={onClose}>
+            <LayoutDashboard size={19} /> <span>Dashboard</span>
           </NavLink>
           <Link
             to="/students"
             className={onStudentPages ? 'active' : ''}
             aria-current={onStudentPages ? 'page' : undefined}
-            onClick={closeMenu}
+            onClick={onClose}
           >
-            <Users size={18} /> Students
+            <Users size={19} /> <span>Students</span>
           </Link>
-          <NavLink to="/students/add" onClick={closeMenu}>
-            <UserPlus size={18} /> Add student
+          <NavLink to="/students/add" onClick={onClose}>
+            <UserPlus size={19} /> <span>Add student</span>
           </NavLink>
         </nav>
-
-        <div className="side-footer">
-          <div className="admin-info">
-            <span className="admin-avatar">{admin.name.charAt(0).toUpperCase()}</span>
-            <div>
-              <strong>{admin.name}</strong>
-              <small>{admin.email}</small>
-            </div>
-          </div>
-          <div className="side-footer-actions">
-            <button className="logout-btn" onClick={handleLogout}>
-              <LogOut size={18} /> Logout
-            </button>
-            <ThemeToggle />
-          </div>
-        </div>
       </aside>
 
-      {open && <div className="overlay" onClick={closeMenu}></div>}
+      {open && <div className="overlay" onClick={onClose}></div>}
     </>
   );
 }
