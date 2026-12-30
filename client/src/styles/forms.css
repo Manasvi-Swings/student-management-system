@@ -1,6 +1,32 @@
 /* add / edit student form */
 .form-page {
-  max-width: 940px;
+  max-width: 1180px;
+}
+
+/* form on the left, id card preview on the right */
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 22px;
+}
+
+.form-preview {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 12px;
+}
+
+.preview-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.preview-head p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
 }
 
 .student-form {
@@ -10,12 +36,9 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* each section: title on the left, fields on the right */
+/* each section: title and short text, then the fields */
 .form-section {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 24px;
-  padding: 10px 24px 26px;
+  padding: 4px 24px 24px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -128,13 +151,22 @@ legend {
   border-color: var(--danger);
 }
 
+@media (max-width: 1100px) {
+  .form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form-preview {
+    position: static;
+  }
+}
+
 @media (max-width: 768px) {
-  .form-grid,
-  .form-section {
+  .form-grid {
     grid-template-columns: 1fr;
   }
 
   .form-section {
-    gap: 0;
+    padding: 4px 18px 20px;
   }
 }
