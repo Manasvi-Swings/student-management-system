@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronRight, Menu } from 'lucide-react';
+import { ChevronRight, Menu, Search } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import ProfileMenu from './ProfileMenu';
 
@@ -14,7 +14,10 @@ const getCrumbs = path => {
   return [];
 };
 
-function Topbar({ onMenuClick }) {
+// shows ⌘ on Mac and Ctrl on other computers
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
+function Topbar({ onMenuClick, onSearchClick }) {
   const location = useLocation();
   const crumbs = getCrumbs(location.pathname);
 
@@ -40,6 +43,11 @@ function Topbar({ onMenuClick }) {
       </nav>
 
       <div className="topbar-actions">
+        <button className="search-trigger" onClick={onSearchClick} aria-label="Search students">
+          <Search size={17} />
+          <span className="search-trigger-text">Search students...</span>
+          <kbd>{isMac ? '⌘' : 'Ctrl'} K</kbd>
+        </button>
         <ThemeToggle />
         <ProfileMenu />
       </div>

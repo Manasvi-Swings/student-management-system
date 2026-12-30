@@ -166,6 +166,33 @@
   margin-left: auto;
 }
 
+/* button that opens the quick search (Ctrl + K) */
+.search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 260px;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.search-trigger:hover {
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+
+.search-trigger kbd {
+  margin-left: auto;
+}
+
 /* profile menu */
 .profile-menu {
   position: relative;
@@ -365,8 +392,31 @@
     display: none;
   }
 
+  .search-trigger {
+    width: 200px;
+  }
+
+  .search-trigger kbd {
+    display: none;
+  }
+
   .container {
     padding: 18px 15px 32px;
+  }
+}
+
+/* phones: search becomes a round icon button */
+@media (max-width: 600px) {
+  .search-trigger {
+    justify-content: center;
+    width: 40px;
+    padding: 0;
+    border-radius: 50%;
+    color: var(--text-muted);
+  }
+
+  .search-trigger-text {
+    display: none;
   }
 }
 

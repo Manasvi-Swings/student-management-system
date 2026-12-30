@@ -45,6 +45,23 @@ a {
   background: var(--primary-soft);
 }
 
+/* keyboard key like Ctrl or Esc */
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
 .muted {
   margin-top: 0;
   color: var(--text-muted);
