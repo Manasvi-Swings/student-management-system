@@ -79,6 +79,10 @@
   gap: 4px;
 }
 
+.side-nav + .nav-label {
+  margin-top: 24px;
+}
+
 .side-nav a {
   display: flex;
   align-items: center;

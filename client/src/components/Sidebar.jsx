@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { GraduationCap, LayoutDashboard, UserPlus, Users, X } from 'lucide-react';
+import { GraduationCap, LayoutDashboard, Settings, UserPlus, Users, X } from 'lucide-react';
 
 function Sidebar({ open, onClose }) {
   const location = useLocation();
@@ -36,7 +36,7 @@ function Sidebar({ open, onClose }) {
         </div>
 
         <p className="nav-label">Menu</p>
-        <nav className="side-nav">
+        <nav className="side-nav" aria-label="Main">
           <NavLink to="/dashboard" onClick={onClose}>
             <LayoutDashboard size={19} /> <span>Dashboard</span>
           </NavLink>
@@ -50,6 +50,13 @@ function Sidebar({ open, onClose }) {
           </Link>
           <NavLink to="/students/add" onClick={onClose}>
             <UserPlus size={19} /> <span>Add student</span>
+          </NavLink>
+        </nav>
+
+        <p className="nav-label">Account</p>
+        <nav className="side-nav" aria-label="Account">
+          <NavLink to="/settings" onClick={onClose}>
+            <Settings size={19} /> <span>Settings</span>
           </NavLink>
         </nav>
       </aside>

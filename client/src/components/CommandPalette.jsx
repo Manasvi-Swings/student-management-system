@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Moon, Search, Sun, UserPlus, Users } from 'lucide-react';
+import { LayoutDashboard, Moon, Search, Settings, Sun, UserPlus, Users } from 'lucide-react';
 import api from '../api/axios';
 import { useTheme } from '../context/ThemeContext';
 import Avatar from './Avatar';
@@ -59,6 +59,7 @@ function CommandPalette({ onClose }) {
     { label: 'Go to dashboard', icon: <LayoutDashboard size={17} />, run: () => navigate('/dashboard') },
     { label: 'View all students', icon: <Users size={17} />, run: () => navigate('/students') },
     { label: 'Add a new student', icon: <UserPlus size={17} />, run: () => navigate('/students/add') },
+    { label: 'Open settings', icon: <Settings size={17} />, run: () => navigate('/settings') },
     {
       label: dark ? 'Switch to light mode' : 'Switch to dark mode',
       icon: dark ? <Sun size={17} /> : <Moon size={17} />,

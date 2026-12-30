@@ -32,8 +32,13 @@ export function AuthProvider({ children }) {
     setAdmin(null);
   };
 
+  // used by the settings page after the name is changed
+  const updateAdmin = data => {
+    setAdmin(prev => ({ ...prev, ...data }));
+  };
+
   return (
-    <AuthContext.Provider value={{ admin, loading, login, logout }}>
+    <AuthContext.Provider value={{ admin, loading, login, logout, updateAdmin }}>
       {children}
     </AuthContext.Provider>
   );

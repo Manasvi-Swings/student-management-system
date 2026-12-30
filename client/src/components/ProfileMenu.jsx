@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ChevronDown, LogOut } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ChevronDown, LogOut, Settings } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 function ProfileMenu() {
@@ -50,6 +50,9 @@ function ProfileMenu() {
             <strong>{admin.name}</strong>
             <small>{admin.email}</small>
           </div>
+          <Link to="/settings" className="menu-item" role="menuitem" onClick={() => setOpen(false)}>
+            <Settings size={16} /> Settings
+          </Link>
           <button className="menu-item danger" role="menuitem" onClick={handleLogout}>
             <LogOut size={16} /> Logout
           </button>

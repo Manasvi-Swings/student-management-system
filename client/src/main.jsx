@@ -10,6 +10,7 @@ import './styles/students.css';
 import './styles/forms.css';
 import './styles/profile.css';
 import './styles/dashboard.css';
+import './styles/settings.css';
 import './styles/overlays.css';
 import './styles/landing.css';
 

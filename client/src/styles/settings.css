@@ -1,0 +1,262 @@
+/* settings page: title and short text on the left, the form on the right */
+.settings-page {
+  max-width: 980px;
+}
+
+.settings-section {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 28px;
+  margin-bottom: 18px;
+}
+
+.settings-head h3 {
+  margin: 2px 0 6px;
+}
+
+.settings-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.settings-section form > label:first-of-type {
+  margin-top: 18px;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-row strong {
+  display: block;
+  font-size: 15px;
+}
+
+.account-row small {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.profile-avatar.big {
+  width: 52px;
+  height: 52px;
+  font-size: 20px;
+}
+
+input:disabled {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* password strength: red, amber or green with the word next to it */
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-hover);
+}
+
+.strength-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--danger);
+  transition: width 0.2s;
+}
+
+.strength-text {
+  min-width: 64px;
+  color: var(--danger-text);
+  text-align: right;
+}
+
+.strength[data-level='2'] .strength-bar span {
+  background: var(--warning);
+}
+
+.strength[data-level='2'] .strength-text {
+  color: var(--text-muted);
+}
+
+.strength[data-level='3'] .strength-bar span,
+.strength[data-level='4'] .strength-bar span {
+  background: var(--success);
+}
+
+.strength[data-level='3'] .strength-text,
+.strength[data-level='4'] .strength-text {
+  color: var(--success-text);
+}
+
+/* theme choice with a small drawing of the app */
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.theme-option {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.theme-option:hover {
+  border-color: var(--border-strong);
+}
+
+.theme-option.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.theme-option:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.theme-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.theme-preview {
+  position: relative;
+  display: block;
+  height: 78px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #f4f5fb;
+}
+
+.theme-preview.dark {
+  background: #0b1020;
+}
+
+.theme-preview.system {
+  background: linear-gradient(110deg, #f4f5fb 50%, #0b1020 50%);
+}
+
+/* sidebar */
+.theme-preview i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 24%;
+  background: #1e1b4b;
+}
+
+.theme-preview.dark i {
+  background: #0e1329;
+}
+
+/* cards */
+.theme-preview b {
+  position: absolute;
+  left: 32%;
+  right: 10%;
+  height: 12px;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+.theme-preview.dark b {
+  background: #1b2541;
+  box-shadow: none;
+}
+
+.theme-preview.system b {
+  background: #a3abc7;
+}
+
+.theme-preview b:nth-of-type(1) {
+  top: 14px;
+  right: 46%;
+  background: #6d5dfc;
+}
+
+.theme-preview b:nth-of-type(2) {
+  top: 34px;
+}
+
+.theme-preview b:nth-of-type(3) {
+  top: 54px;
+  right: 26%;
+}
+
+.theme-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.theme-option.active .theme-name {
+  color: var(--primary-text);
+}
+
+@media (max-width: 768px) {
+  .settings-section {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .theme-options {
+    gap: 8px;
+  }
+
+  .theme-preview {
+    height: 58px;
+  }
+
+  .theme-preview b {
+    height: 9px;
+  }
+
+  .theme-preview b:nth-of-type(2) {
+    top: 26px;
+  }
+
+  .theme-preview b:nth-of-type(3) {
+    top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strength-bar span,
+  .theme-option {
+    transition: none;
+  }
+}

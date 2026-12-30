@@ -7,6 +7,7 @@ import Students from './pages/Students';
 import AddStudent from './pages/AddStudent';
 import EditStudent from './pages/EditStudent';
 import StudentDetails from './pages/StudentDetails';
+import Settings from './pages/Settings';
 import Login from './pages/Login';
 import Landing from './pages/Landing';
 import NotFound from './pages/NotFound';
@@ -30,6 +31,7 @@ function App() {
           <Route path="/students/add" element={<AddStudent />} />
           <Route path="/students/:id" element={<StudentDetails />} />
           <Route path="/students/:id/edit" element={<EditStudent />} />
+          <Route path="/settings" element={<Settings />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />
