@@ -2,7 +2,9 @@
 
 A MERN stack web app to manage college student records. The admin can log in, add, edit, delete and search students, see charts on a dashboard, and print a student ID card.
 
-**Live demo:** coming soon
+**Live demo:** https://sms-client-473l.onrender.com
+
+(The backend runs on Render's free plan, so the first request after some time without use can take up to a minute.)
 
 ## Features
 
